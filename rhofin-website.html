@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhofin — Trade Finance Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:    #07111E;
+  --navy2:   #0C1B2E;
+  --navy3:   #0F2B4C;
+  --teal:    #00B8A0;
+  --teal2:   #00D4B8;
+  --teal-dim:#007A6C;
+  --slate:   #8B9DB5;
+  --light:   #C8D8E8;
+  --white:   #F0F6FC;
+  --amber:   #D4A84B;
+  --line:    rgba(255,255,255,0.08);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── Noise texture overlay ─────────────────────────────────────── */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:1000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── Navigation ───────────────────────────────────────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:900;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 48px; height: 68px;
+  background: linear-gradient(to bottom, rgba(7,17,30,0.98), rgba(7,17,30,0.85));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: all 0.3s;
+}
+nav.scrolled {
+  background: rgba(7,17,30,0.98);
+  border-bottom-color: rgba(0,184,160,0.2);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight:600; letter-spacing:0.04em;
+  color: var(--white); text-decoration:none;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo-dot {
+  width:7px; height:7px; border-radius:50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; box-shadow:0 0 10px var(--teal); }
+  50%      { opacity:0.6; box-shadow:0 0 20px var(--teal), 0 0 40px var(--teal2); }
+}
+.nav-links {
+  display:flex; align-items:center; gap:36px; list-style:none;
+}
+.nav-links a {
+  color: var(--slate); font-size:13px; font-weight:500;
+  text-decoration:none; letter-spacing:0.06em; text-transform:uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  padding: 9px 22px;
+  border: 1px solid var(--teal); border-radius:3px;
+  color: var(--teal) !important;
+  font-size:13px !important;
+  transition: all 0.2s !important;
+}
+.nav-cta:hover {
+  background: var(--teal) !important;
+  color: var(--navy) !important;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+#hero {
+  position:relative; min-height:100vh;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding: 0 48px 96px;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(180deg, rgba(7,17,30,0.3) 0%, rgba(7,17,30,0.55) 40%, rgba(7,17,30,0.92) 80%, var(--navy) 100%),
+    url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800&q=80') center/cover no-repeat;
+}
+.hero-bg-grid {
+  position:absolute; inset:0; z-index:1;
+  background-image:
+    linear-gradient(rgba(0,184,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,184,160,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4) 40%, transparent 100%);
+}
+.hero-content { position:relative; z-index:2; max-width:820px; }
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  border: 1px solid rgba(0,184,160,0.35);
+  border-radius:2px; padding:6px 14px; margin-bottom:28px;
+  font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase;
+  color: var(--teal); background: rgba(0,184,160,0.06);
+  opacity:0; animation: fadeUp 0.7s 0.2s forwards;
+}
+.hero-tag::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--teal); animation:pulse 2s infinite;
+}
+h1.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 300; line-height: 1.04; letter-spacing:-0.02em;
+  margin-bottom: 28px;
+  opacity:0; animation: fadeUp 0.8s 0.35s forwards;
+}
+h1.hero-h1 em { font-style:normal; color: var(--teal); }
+h1.hero-h1 strong { font-weight:600; }
+.hero-sub {
+  font-size:17px; font-weight:300; color: var(--light);
+  max-width:560px; line-height:1.7; margin-bottom:44px;
+  opacity:0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-actions {
+  display:flex; gap:16px; flex-wrap:wrap;
+  opacity:0; animation: fadeUp 0.8s 0.65s forwards;
+}
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 32px; border-radius:3px;
+  background: var(--teal); color: var(--navy);
+  font-weight:600; font-size:14px; letter-spacing:0.03em;
+  text-decoration:none; transition: all 0.2s;
+  box-shadow: 0 0 30px rgba(0,184,160,0.25);
+}
+.btn-primary:hover {
+  background: var(--teal2);
+  box-shadow: 0 0 50px rgba(0,184,160,0.4);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 32px; border-radius:3px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white); font-size:14px; letter-spacing:0.03em;
+  text-decoration:none; transition: all 0.2s;
+}
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+}
+.hero-scroll {
+  position:absolute; bottom:32px; right:48px; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color: var(--slate); font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+  opacity:0; animation: fadeIn 1s 1.2s forwards;
+}
+.hero-scroll-line {
+  width:1px; height:48px;
+  background: linear-gradient(to bottom, var(--teal), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; opacity:0; }
+  50%  { transform: scaleY(1); transform-origin: top; opacity:1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity:0; }
+}
+.hero-stats {
+  position:absolute; right:48px; bottom:120px; z-index:2;
+  display:flex; flex-direction:column; gap:24px;
+  opacity:0; animation: fadeLeft 0.8s 0.9s forwards;
+}
+.hero-stat {
+  text-align:right;
+  border-right: 2px solid rgba(0,184,160,0.4);
+  padding-right: 16px;
+}
+.hero-stat-num {
+  font-family:var(--font-display); font-size:30px; font-weight:600;
+  color: var(--teal); line-height:1;
+}
+.hero-stat-label {
+  font-size:10px; color:var(--slate); letter-spacing:0.1em;
+  text-transform:uppercase; margin-top:4px;
+}
+
+@keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes fadeLeft { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:none; } }
+
+/* ── Section base ─────────────────────────────────────────────── */
+section { padding: 120px 48px; }
+.section-label {
+  display:inline-block; margin-bottom:20px;
+  font-family:var(--font-mono); font-size:11px;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--teal);
+}
+.section-line {
+  display:inline-block; width:32px; height:1px;
+  background:var(--teal); vertical-align:middle; margin-right:12px;
+}
+h2.section-title {
+  font-family:var(--font-display);
+  font-size:clamp(36px, 4.5vw, 58px);
+  font-weight:300; line-height:1.12; letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+h2.section-title strong { font-weight:600; }
+.section-intro {
+  font-size:17px; font-weight:300; color:var(--light); line-height:1.7;
+  max-width:560px;
+}
+
+/* ── Divider ──────────────────────────────────────────────────── */
+.divider {
+  height:1px; background: var(--line); margin:0 48px;
+}
+
+/* ── Problem / Solution ───────────────────────────────────────── */
+#problem { background: var(--navy); }
+.problem-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; max-width:1200px; margin:0 auto;
+  align-items:start; padding-top:20px;
+}
+.problem-side { }
+.problem-title {
+  font-family:var(--font-display); font-size:42px; font-weight:300;
+  line-height:1.1; margin-bottom:32px;
+}
+.problem-title strong { font-weight:600; }
+.problem-items { display:flex; flex-direction:column; gap:20px; }
+.problem-item {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px; border:1px solid var(--line); border-radius:4px;
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s, background 0.2s;
+}
+.problem-item:hover {
+  border-color:rgba(0,184,160,0.2);
+  background: rgba(0,184,160,0.04);
+}
+.problem-icon {
+  width:36px; height:36px; border-radius:4px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+}
+.problem-icon.red  { background:rgba(220,50,50,0.1);   border:1px solid rgba(220,50,50,0.2); }
+.problem-icon.teal { background:rgba(0,184,160,0.1);   border:1px solid rgba(0,184,160,0.2); }
+.problem-item-title { font-weight:600; font-size:14px; margin-bottom:4px; }
+.problem-item-desc  { font-size:13px; color:var(--slate); line-height:1.6; }
+
+/* ── Technology ───────────────────────────────────────────────── */
+#technology { background: var(--navy2); }
+.tech-inner { max-width:1200px; margin:0 auto; }
+.tech-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:72px; }
+.tech-flow {
+  display:grid; grid-template-columns: 1fr 48px 1fr 48px 1fr;
+  gap:0; align-items:center; margin-bottom:80px;
+}
+.tech-node {
+  background: rgba(255,255,255,0.03);
+  border:1px solid var(--line); border-radius:4px;
+  padding:32px 28px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.tech-node:hover {
+  border-color:rgba(0,184,160,0.3);
+  transform: translateY(-4px);
+}
+.tech-node-num {
+  font-family:var(--font-mono); font-size:10px; color:var(--teal);
+  letter-spacing:0.1em; margin-bottom:16px;
+}
+.tech-node-icon { font-size:28px; margin-bottom:16px; display:block; }
+.tech-node-title {
+  font-family:var(--font-display); font-size:22px; font-weight:600;
+  margin-bottom:10px; color:var(--white);
+}
+.tech-node-desc { font-size:13px; color:var(--slate); line-height:1.65; }
+.tech-arrow {
+  display:flex; align-items:center; justify-content:center;
+  color:var(--teal);
+}
+.tech-arrow svg { width:28px; opacity:0.5; }
+.tech-table {
+  width:100%; border-collapse:collapse;
+  background: rgba(255,255,255,0.02); border-radius:4px; overflow:hidden;
+  border:1px solid var(--line);
+}
+.tech-table th {
+  padding:14px 24px; text-align:left; font-size:11px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--slate); font-weight:500;
+  border-bottom: 1px solid var(--line);
+}
+.tech-table th:first-child { color:var(--slate); }
+.tech-table th.bad  { color: #E05252; }
+.tech-table th.good { color: var(--teal); }
+.tech-table td {
+  padding:16px 24px; font-size:14px; line-height:1.5;
+  border-bottom: 1px solid var(--line);
+}
+.tech-table tr:last-child td { border-bottom:none; }
+.tech-table td:first-child { color:var(--light); font-weight:500; }
+.tech-table td.bad  { color:#B55; }
+.tech-table td.good { color:var(--teal); }
+
+/* ── Traction bar ─────────────────────────────────────────────── */
+#traction {
+  background: linear-gradient(135deg, rgba(0,184,160,0.08) 0%, rgba(7,17,30,0) 60%);
+  border-top: 1px solid rgba(0,184,160,0.15);
+  border-bottom: 1px solid rgba(0,184,160,0.15);
+  padding: 72px 48px;
+}
+.traction-inner {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr;
+  gap:0; align-items:center;
+}
+.traction-divider { background: rgba(255,255,255,0.1); height:60px; }
+.traction-item { text-align:center; padding: 0 40px; }
+.traction-num {
+  font-family:var(--font-display); font-size:44px; font-weight:600;
+  color:var(--teal); line-height:1;
+}
+.traction-label {
+  font-size:12px; color:var(--slate); letter-spacing:0.08em;
+  text-transform:uppercase; margin-top:8px;
+}
+
+/* ── Leadership ───────────────────────────────────────────────── */
+#leadership { background: var(--navy); }
+.leadership-inner { max-width:1200px; margin:0 auto; }
+.leadership-header { margin-bottom:72px; }
+.board-grid {
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:2px;
+  margin-bottom:2px;
+}
+.board-card {
+  background: var(--navy2); padding:40px 36px;
+  border:1px solid var(--line);
+  transition: border-color 0.3s;
+  position:relative; overflow:hidden;
+}
+.board-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.board-card:hover { border-color:rgba(0,184,160,0.25); }
+.board-card:hover::before { transform: scaleX(1); }
+.board-avatar {
+  width:64px; height:64px; border-radius:50%;
+  background: linear-gradient(135deg, var(--navy3), rgba(0,184,160,0.2));
+  border: 1px solid rgba(0,184,160,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:24px; font-weight:600;
+  color:var(--teal); margin-bottom:24px;
+}
+.board-name {
+  font-family:var(--font-display); font-size:22px; font-weight:600;
+  line-height:1.2; margin-bottom:4px;
+}
+.board-role {
+  font-family:var(--font-mono); font-size:11px; color:var(--teal);
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:16px;
+}
+.board-bio { font-size:14px; color:var(--slate); line-height:1.7; }
+.board-tags {
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:20px;
+}
+.board-tag {
+  padding:4px 10px; border-radius:2px;
+  font-size:10px; font-weight:500; letter-spacing:0.06em;
+  background:rgba(0,184,160,0.08); border:1px solid rgba(0,184,160,0.2);
+  color:var(--teal);
+}
+.board-tag.amber {
+  background:rgba(212,168,75,0.08); border-color:rgba(212,168,75,0.2);
+  color:var(--amber);
+}
+.board-founder-card {
+  background: linear-gradient(135deg, var(--navy2), rgba(0,184,160,0.05));
+  border-color:rgba(0,184,160,0.2);
+  grid-column: span 2;
+}
+.board-founder-inner { display:flex; gap:40px; align-items:flex-start; }
+.board-founder-avatar {
+  width:80px; height:80px; flex-shrink:0;
+  border-radius:50%;
+  background: linear-gradient(135deg, rgba(0,184,160,0.3), rgba(0,184,160,0.1));
+  border: 2px solid rgba(0,184,160,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:28px; font-weight:700;
+  color:var(--teal);
+}
+.board-founder-body h3 {
+  font-family:var(--font-display); font-size:28px; font-weight:600;
+  margin-bottom:4px;
+}
+
+/* ── Milestones ───────────────────────────────────────────────── */
+#milestones { background: var(--navy2); }
+.milestones-inner { max-width:900px; margin:0 auto; }
+.milestones-header { margin-bottom:64px; }
+.timeline { position:relative; padding-left:32px; }
+.timeline::before {
+  content:''; position:absolute; left:7px; top:8px; bottom:0; width:1px;
+  background: linear-gradient(to bottom, var(--teal), rgba(0,184,160,0.1));
+}
+.timeline-item {
+  position:relative; margin-bottom:48px;
+  opacity:0; transform:translateX(-20px);
+  animation: slideIn 0.5s forwards;
+}
+.timeline-item:nth-child(1) { animation-delay:0.1s; }
+.timeline-item:nth-child(2) { animation-delay:0.2s; }
+.timeline-item:nth-child(3) { animation-delay:0.3s; }
+.timeline-item:nth-child(4) { animation-delay:0.4s; }
+.timeline-item:nth-child(5) { animation-delay:0.5s; }
+@keyframes slideIn { to { opacity:1; transform:none; } }
+.timeline-dot {
+  position:absolute; left:-29px; top:4px;
+  width:15px; height:15px; border-radius:50%;
+  background:var(--navy); border:2px solid var(--teal);
+  box-shadow: 0 0 12px rgba(0,184,160,0.4);
+}
+.timeline-dot.upcoming { border-color:rgba(0,184,160,0.3); box-shadow:none; }
+.timeline-date {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;
+}
+.timeline-title {
+  font-family:var(--font-display); font-size:22px; font-weight:600;
+  margin-bottom:8px;
+}
+.timeline-desc { font-size:14px; color:var(--slate); line-height:1.65; max-width:600px; }
+.timeline-badge {
+  display:inline-block; margin-top:10px; padding:3px 10px; border-radius:2px;
+  font-size:10px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+}
+.timeline-badge.done     { background:rgba(0,184,160,0.1); color:var(--teal); border:1px solid rgba(0,184,160,0.2); }
+.timeline-badge.upcoming { background:rgba(212,168,75,0.1); color:var(--amber); border:1px solid rgba(212,168,75,0.2); }
+
+/* ── Careers ──────────────────────────────────────────────────── */
+#careers { background: var(--navy); }
+.careers-inner { max-width:1100px; margin:0 auto; }
+.careers-split {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px;
+  align-items:start;
+}
+.careers-values {
+  display:flex; flex-direction:column; gap:24px; margin-top:40px;
+}
+.careers-value {
+  display:flex; gap:16px; align-items:flex-start;
+}
+.careers-value-icon {
+  width:40px; height:40px; flex-shrink:0; border-radius:4px;
+  background:rgba(0,184,160,0.08); border:1px solid rgba(0,184,160,0.15);
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.careers-value-title { font-weight:600; font-size:14px; margin-bottom:4px; }
+.careers-value-desc  { font-size:13px; color:var(--slate); line-height:1.6; }
+.careers-right { padding-top:32px; }
+.careers-roles { display:flex; flex-direction:column; gap:3px; margin-bottom:40px; }
+.careers-role {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 24px; border:1px solid var(--line); border-radius:3px;
+  background:rgba(255,255,255,0.02);
+  transition: border-color 0.2s, background 0.2s;
+  text-decoration:none; color:inherit;
+}
+.careers-role:hover {
+  border-color:rgba(0,184,160,0.25);
+  background:rgba(0,184,160,0.04);
+}
+.careers-role-info { }
+.careers-role-title { font-weight:600; font-size:14px; margin-bottom:4px; }
+.careers-role-meta  { font-size:12px; color:var(--slate); }
+.careers-role-arrow { color:var(--teal); font-size:20px; opacity:0.6; }
+.careers-eoi {
+  padding:32px; border:1px solid rgba(0,184,160,0.2);
+  border-radius:4px; background:rgba(0,184,160,0.04);
+}
+.careers-eoi h3 {
+  font-family:var(--font-display); font-size:24px; font-weight:600;
+  margin-bottom:8px;
+}
+.careers-eoi p { font-size:14px; color:var(--slate); margin-bottom:24px; line-height:1.6; }
+.careers-form { display:flex; flex-direction:column; gap:12px; }
+.careers-input {
+  padding:12px 16px; border:1px solid var(--line); border-radius:3px;
+  background:rgba(255,255,255,0.04); color:var(--white);
+  font-family:var(--font-body); font-size:14px;
+  transition: border-color 0.2s;
+  outline:none;
+}
+.careers-input:focus { border-color:rgba(0,184,160,0.4); }
+.careers-input::placeholder { color:var(--slate); }
+
+/* ── Footer ───────────────────────────────────────────────────── */
+footer {
+  background: rgba(0,0,0,0.5); padding:64px 48px 40px;
+  border-top:1px solid var(--line);
+}
+.footer-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px;
+  padding-bottom:48px;
+  border-bottom:1px solid var(--line);
+}
+.footer-brand-logo {
+  font-family:var(--font-display); font-size:26px; font-weight:600;
+  color:var(--white); margin-bottom:16px; display:block;
+}
+.footer-brand-desc { font-size:13px; color:var(--slate); line-height:1.7; max-width:320px; }
+.footer-col h4 {
+  font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--slate); margin-bottom:20px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col a {
+  font-size:14px; color:var(--slate); text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-col a:hover { color:var(--white); }
+.footer-bottom {
+  max-width:1200px; margin:0 auto; padding-top:32px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+}
+.footer-legal { font-size:12px; color:var(--slate); max-width:700px; line-height:1.6; }
+.footer-socials { display:flex; gap:16px; }
+.footer-social {
+  width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--slate); text-decoration:none; font-size:14px;
+  transition:all 0.2s;
+}
+.footer-social:hover { border-color:var(--teal); color:var(--teal); }
+.footer-disclaimer {
+  margin-top:24px; max-width:1200px; padding:20px 24px;
+  border:1px solid rgba(255,255,255,0.06); border-radius:3px;
+  background:rgba(255,255,255,0.01);
+  font-size:11px; color:var(--slate); line-height:1.7;
+}
+
+/* ── Scroll animations ────────────────────────────────────────── */
+.reveal {
+  opacity:0; transform:translateY(32px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.visible { opacity:1; transform:none; }
+
+/* ── Modal ────────────────────────────────────────────────────── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(7,17,30,0.92); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:24px;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--navy2); border:1px solid rgba(0,184,160,0.25);
+  border-radius:6px; padding:48px; max-width:500px; width:100%;
+  position:relative;
+}
+.modal-close {
+  position:absolute; top:20px; right:20px; background:none; border:none;
+  color:var(--slate); font-size:24px; cursor:pointer;
+  transition:color 0.2s;
+}
+.modal-close:hover { color:var(--white); }
+.modal h3 {
+  font-family:var(--font-display); font-size:32px; font-weight:600;
+  margin-bottom:8px;
+}
+.modal p { font-size:14px; color:var(--slate); margin-bottom:28px; line-height:1.7; }
+.modal-form { display:flex; flex-direction:column; gap:12px; }
+.modal-form input,
+.modal-form select {
+  padding:13px 16px; border:1px solid var(--line); border-radius:3px;
+  background:rgba(255,255,255,0.04); color:var(--white);
+  font-family:var(--font-body); font-size:14px; outline:none;
+  transition:border-color 0.2s;
+}
+.modal-form input:focus,
+.modal-form select:focus { border-color:rgba(0,184,160,0.4); }
+.modal-form input::placeholder { color:var(--slate); }
+.modal-form select { color:var(--slate); }
+.modal-form select option { background:var(--navy2); color:var(--white); }
+
+/* ── Ticker ───────────────────────────────────────────────────── */
+.ticker-wrap {
+  overflow:hidden; background:rgba(0,184,160,0.05);
+  border-top:1px solid rgba(0,184,160,0.1);
+  border-bottom:1px solid rgba(0,184,160,0.1);
+  padding:12px 0;
+}
+.ticker {
+  display:flex; gap:80px; white-space:nowrap;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--slate); letter-spacing:0.06em; text-transform:uppercase;
+}
+.ticker-item::before {
+  content:''; width:4px; height:4px; border-radius:50%; background:var(--teal);
+}
+@keyframes ticker {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-50%); }
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width:900px) {
+  nav { padding:0 24px; }
+  .nav-links { display:none; }
+  section { padding:80px 24px; }
+  #hero { padding:0 24px 80px; }
+  .hero-stats { display:none; }
+  .problem-grid, .careers-split, .tech-header { flex-direction:column; grid-template-columns:1fr; gap:40px; }
+  .board-grid { grid-template-columns:1fr; }
+  .board-founder-card { grid-column:span 1; }
+  .board-founder-inner { flex-direction:column; }
+  .tech-flow { grid-template-columns:1fr; gap:8px; }
+  .tech-arrow { transform:rotate(90deg); }
+  .traction-inner { grid-template-columns:1fr 1fr; gap:32px; }
+  .traction-divider { display:none; }
+  .footer-inner { grid-template-columns:1fr 1fr; gap:40px; }
+  .divider { margin:0 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-dot"></span>
+    Rhofin
+  </a>
+  <ul class="nav-links">
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#milestones">Milestones</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal(); return false;">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">$15T+</div>
+      <div class="hero-stat-label">Annual trade finance gap</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">80%</div>
+      <div class="hero-stat-label">Credit decisions still manual</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">48hr</div>
+      <div class="hero-stat-label">Average lender response time</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Pre-Launch · Delaware Inc.</div>
+    <h1 class="hero-h1">
+      The infrastructure layer<br>
+      for <em>trade finance.</em>
+    </h1>
+    <p class="hero-sub">
+      Rhofin connects logistics platforms with institutional lenders through real-time shipment data APIs — enabling faster, more accurate credit decisions and unlocking capital across global supply chains.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">
+        Request a Briefing
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#technology" class="btn-secondary">
+        See how it works
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ── TICKER ───────────────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Real-time shipment data</span>
+    <span class="ticker-item">API-first infrastructure</span>
+    <span class="ticker-item">Institutional lender connectivity</span>
+    <span class="ticker-item">Documents against payment</span>
+    <span class="ticker-item">KYB &amp; AML compliance</span>
+    <span class="ticker-item">TBML monitoring</span>
+    <span class="ticker-item">Supply chain finance</span>
+    <span class="ticker-item">Delaware corporation</span>
+    <span class="ticker-item">Real-time shipment data</span>
+    <span class="ticker-item">API-first infrastructure</span>
+    <span class="ticker-item">Institutional lender connectivity</span>
+    <span class="ticker-item">Documents against payment</span>
+    <span class="ticker-item">KYB &amp; AML compliance</span>
+    <span class="ticker-item">TBML monitoring</span>
+    <span class="ticker-item">Supply chain finance</span>
+    <span class="ticker-item">Delaware corporation</span>
+  </div>
+</div>
+
+<!-- ── PROBLEM / SOLUTION ────────────────────────────────────────── -->
+<section id="problem">
+  <div class="problem-grid reveal">
+    <div class="problem-side">
+      <span class="section-label"><span class="section-line"></span>The Problem</span>
+      <div class="problem-title">Trade finance runs on <strong>stale data and manual processes.</strong></div>
+      <div class="problem-items">
+        <div class="problem-item">
+          <div class="problem-icon red">📄</div>
+          <div>
+            <div class="problem-item-title">Static document review</div>
+            <div class="problem-item-desc">Lenders rely on PDFs and paper trails weeks after shipments move. By the time credit decisions are made, the underlying risk has already changed.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon red">⏳</div>
+          <div>
+            <div class="problem-item-title">Days-long approval cycles</div>
+            <div class="problem-item-desc">Manual verification, siloed data, and legacy banking systems mean suppliers wait 48–72 hours for decisions that should take minutes.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon red">🔍</div>
+          <div>
+            <div class="problem-item-title">Invisible logistics risk</div>
+            <div class="problem-item-desc">Lenders have no view into shipment status, port congestion, carrier performance, or delivery confirmation — the signals that matter most.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-side">
+      <span class="section-label"><span class="section-line"></span>The Solution</span>
+      <div class="problem-title">Rhofin makes the supply chain <strong>legible to capital.</strong></div>
+      <div class="problem-items">
+        <div class="problem-item">
+          <div class="problem-icon teal">⚡</div>
+          <div>
+            <div class="problem-item-title">Real-time shipment APIs</div>
+            <div class="problem-item-desc">We connect directly to freight forwarders, carriers, and logistics platforms — surfacing live shipment data, bill of lading status, and delivery confirmation.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon teal">🔗</div>
+          <div>
+            <div class="problem-item-title">Lender middleware layer</div>
+            <div class="problem-item-desc">Rhofin's API translates logistics signals into structured credit intelligence — plugging directly into lenders' existing risk and decisioning systems.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon teal">🛡️</div>
+          <div>
+            <div class="problem-item-title">Compliance-grade data</div>
+            <div class="problem-item-desc">Every data point is timestamped, audit-trailed, and screened through our KYB and TBML monitoring framework — giving lenders evidence, not assertions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TECHNOLOGY ───────────────────────────────────────────────── -->
+<section id="technology">
+  <div class="tech-inner">
+    <div class="tech-header reveal">
+      <div>
+        <span class="section-label"><span class="section-line"></span>Technology</span>
+        <h2 class="section-title">Built for institutional<br><strong>infrastructure.</strong></h2>
+      </div>
+      <p class="section-intro" style="max-width:380px;">
+        Rhofin is API-first by design. Our middleware integrates with logistics networks on one side and credit decisioning systems on the other — without requiring either to change their stack.
+      </p>
+    </div>
+
+    <div class="tech-flow reveal">
+      <div class="tech-node">
+        <div class="tech-node-num">01 / LOGISTICS LAYER</div>
+        <span class="tech-node-icon">🚢</span>
+        <div class="tech-node-title">Freight &amp; Logistics Platforms</div>
+        <div class="tech-node-desc">Real-time connections to freight forwarders, ocean carriers, and logistics management platforms. BOL status, delivery confirmation, port data.</div>
+      </div>
+      <div class="tech-arrow">
+        <svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tech-node" style="border-color:rgba(0,184,160,0.35); background:rgba(0,184,160,0.04);">
+        <div class="tech-node-num">02 / RHOFIN PLATFORM</div>
+        <span class="tech-node-icon">⚙️</span>
+        <div class="tech-node-title">Rhofin Middleware</div>
+        <div class="tech-node-desc">KYB onboarding, TBML monitoring, invoice verification, document control (D/P mechanics), audit trail generation — all accessible via a single unified API.</div>
+      </div>
+      <div class="tech-arrow">
+        <svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tech-node">
+        <div class="tech-node-num">03 / CAPITAL LAYER</div>
+        <span class="tech-node-icon">🏦</span>
+        <div class="tech-node-title">Institutional Lenders</div>
+        <div class="tech-node-desc">Banks, fronting institutions, and trade finance funds receive structured, compliance-ready credit intelligence — enabling faster, evidence-based decisions.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="bad">Without Rhofin</th>
+            <th class="good">With Rhofin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shipment visibility</td>
+            <td class="bad">PDFs and email threads, days late</td>
+            <td class="good">Live API feed, real-time status</td>
+          </tr>
+          <tr>
+            <td>KYB / AML screening</td>
+            <td class="bad">Manual, inconsistent, undocumented</td>
+            <td class="good">Automated, timestamped, audit-ready</td>
+          </tr>
+          <tr>
+            <td>Credit decision time</td>
+            <td class="bad">48–72 hours</td>
+            <td class="good">Sub-hour with structured data</td>
+          </tr>
+          <tr>
+            <td>TBML monitoring</td>
+            <td class="bad">Periodic manual review</td>
+            <td class="good">Continuous, scored, flagged automatically</td>
+          </tr>
+          <tr>
+            <td>Document control (D/P)</td>
+            <td class="bad">Fragmented across parties</td>
+            <td class="good">Centralised, release-gated on payment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRACTION ─────────────────────────────────────────────────── -->
+<div id="traction" class="reveal">
+  <div class="traction-inner">
+    <div class="traction-item">
+      <div class="traction-num">$15T</div>
+      <div class="traction-label">Annual trade finance gap globally</div>
+    </div>
+    <div class="traction-divider"></div>
+    <div class="traction-item">
+      <div class="traction-num">40yr</div>
+      <div class="traction-label">Combined leadership experience in trade finance</div>
+    </div>
+    <div class="traction-divider"></div>
+    <div class="traction-item">
+      <div class="traction-num">3</div>
+      <div class="traction-label">Pilot supplier programmes in preparation</div>
+    </div>
+    <div class="traction-divider"></div>
+    <div class="traction-item">
+      <div class="traction-num">Q2 '26</div>
+      <div class="traction-label">Target for first live transactions</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LEADERSHIP ───────────────────────────────────────────────── -->
+<section id="leadership">
+  <div class="leadership-inner">
+    <div class="leadership-header reveal">
+      <span class="section-label"><span class="section-line"></span>Leadership &amp; Board</span>
+      <h2 class="section-title">Institutional pedigree.<br><strong>Operator instinct.</strong></h2>
+      <p class="section-intro">Rhofin is built by practitioners who have operated at the intersection of global trade, institutional finance, and large-scale logistics infrastructure.</p>
+    </div>
+
+    <div class="board-grid reveal">
+      <!-- Founder — spans 2 columns -->
+      <div class="board-card board-founder-card">
+        <div class="board-founder-inner">
+          <div class="board-founder-avatar">CG</div>
+          <div class="board-founder-body">
+            <h3>Christoph Gugelmann</h3>
+            <div class="board-role">Founder &amp; Chief Executive</div>
+            <p class="board-bio">
+              25 years at the forefront of trade finance. Christoph built and led trade finance desks at Goldman Sachs before founding Tradeteq — a pioneering platform that brought institutional capital into the trade finance asset class at scale. His career spans credit structuring, risk modelling, and the digitisation of cross-border financial flows. Rhofin is the culmination of his conviction that logistics data is the missing link in trade credit.
+            </p>
+            <div class="board-tags">
+              <span class="board-tag">Goldman Sachs</span>
+              <span class="board-tag">Tradeteq</span>
+              <span class="board-tag">Trade Finance</span>
+              <span class="board-tag">Institutional Credit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Board member 2 -->
+      <div class="board-card">
+        <div class="board-avatar">●</div>
+        <div class="board-name">Board Director</div>
+        <div class="board-role">E-Commerce &amp; Supply Chain Infrastructure</div>
+        <p class="board-bio">
+          Senior executive background in global e-commerce and supply chain operations at Amazon scale. Deep expertise in last-mile logistics, fulfilment networks, and data-driven operational infrastructure across international markets.
+        </p>
+        <div class="board-tags">
+          <span class="board-tag amber">Amazon</span>
+          <span class="board-tag">Supply Chain</span>
+          <span class="board-tag">Operations</span>
+        </div>
+      </div>
+
+      <!-- Board member 3 -->
+      <div class="board-card">
+        <div class="board-avatar">●</div>
+        <div class="board-name">Board Director</div>
+        <div class="board-role">Global Logistics &amp; Freight</div>
+        <p class="board-bio">
+          Senior leadership background at Allcargo Group — one of the world's largest non-vessel operating common carriers (NVOCCs). Brings deep relationships across ocean freight, freight forwarding, and multimodal logistics at global scale.
+        </p>
+        <div class="board-tags">
+          <span class="board-tag amber">Allcargo Group</span>
+          <span class="board-tag">Freight</span>
+          <span class="board-tag">NVOCC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px; padding:28px 32px; border:1px solid rgba(0,184,160,0.12); border-radius:4px; background:rgba(0,184,160,0.03); display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; flex-shrink:0;">Institutional backing from</div>
+      <div style="display:flex; gap:32px; flex-wrap:wrap; align-items:center;">
+        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Goldman Sachs</span>
+        <span style="color:var(--line);">·</span>
+        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Amazon</span>
+        <span style="color:var(--line);">·</span>
+        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Allcargo</span>
+      </div>
+      <div style="margin-left:auto; font-size:13px; color:var(--slate); font-style:italic;">Board-level network spanning three continents</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── MILESTONES ───────────────────────────────────────────────── -->
+<section id="milestones">
+  <div class="milestones-inner">
+    <div class="milestones-header reveal">
+      <span class="section-label"><span class="section-line"></span>Press &amp; Milestones</span>
+      <h2 class="section-title">Building in<br><strong>plain sight.</strong></h2>
+      <p class="section-intro">Key milestones in the development of the Rhofin platform and company.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Q4 2025</div>
+        <div class="timeline-title">Rhofin Inc. incorporated in Delaware</div>
+        <p class="timeline-desc">Rhofin Capital Inc. established as a Delaware Corporation with registered offices at 221 W 9th St #180 Wilmington, DE 19801. Company structure designed to support institutional lender relationships and future SPV arrangements.</p>
+        <span class="timeline-badge done">Complete</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Q4 2025</div>
+        <div class="timeline-title">Board constituted — Goldman Sachs, Amazon, Allcargo backgrounds</div>
+        <p class="timeline-desc">Board of Directors constituted with senior practitioners spanning institutional trade finance (Goldman Sachs / Tradeteq), global e-commerce infrastructure (Amazon), and large-scale freight logistics (Allcargo Group).</p>
+        <span class="timeline-badge done">Complete</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Q1 2026</div>
+        <div class="timeline-title">Platform MVP in development — dual supplier pilot programmes</div>
+        <p class="timeline-desc">Core platform built and deployed. Two supplier pilot programmes in active preparation, targeting US domestic receivables with investment-grade debtors. KYB, TBML, and D/P infrastructure operational.</p>
+        <span class="timeline-badge done">In Progress</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot upcoming"></div>
+        <div class="timeline-date">Q2 2026</div>
+        <div class="timeline-title">First live transactions — US market</div>
+        <p class="timeline-desc">Target date for execution of first real invoice financing transactions across two supplier programmes. Transaction data and KYB/TBML record will form the basis of the fronting bank programme application.</p>
+        <span class="timeline-badge upcoming">Upcoming</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot upcoming"></div>
+        <div class="timeline-date">H2 2026</div>
+        <div class="timeline-title">Fronting bank programme &amp; warehouse facility</div>
+        <p class="timeline-desc">Post pilot data, approach fronting bank partners for a warehouse facility. The platform's immaculate KYB audit trail and TBML monitoring record positions Rhofin to accelerate this conversation with evidence rather than projections.</p>
+        <span class="timeline-badge upcoming">Planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CAREERS ──────────────────────────────────────────────────── -->
+<section id="careers">
+  <div class="careers-inner">
+    <div class="careers-split">
+      <div class="reveal">
+        <span class="section-label"><span class="section-line"></span>Careers</span>
+        <h2 class="section-title">Join the<br><strong>mission.</strong></h2>
+        <p class="section-intro">We are building a small, exceptional team. If you are world-class at what you do and want to rebuild the infrastructure of global trade — we want to hear from you.</p>
+
+        <div class="careers-values">
+          <div class="careers-value">
+            <div class="careers-value-icon">🧠</div>
+            <div>
+              <div class="careers-value-title">Practitioner mindset</div>
+              <div class="careers-value-desc">We hire people who have done the work, not just studied it. Depth over breadth. Execution over theory.</div>
+            </div>
+          </div>
+          <div class="careers-value">
+            <div class="careers-value-icon">⚡</div>
+            <div>
+              <div class="careers-value-title">Infrastructure thinking</div>
+              <div class="careers-value-desc">We build systems that need to be correct, auditable, and reliable at institutional grade. We care about this deeply.</div>
+            </div>
+          </div>
+          <div class="careers-value">
+            <div class="careers-value-icon">🌍</div>
+            <div>
+              <div class="careers-value-title">Outsized mission</div>
+              <div class="careers-value-desc">The $15 trillion trade finance gap is a real problem that affects real supply chains. We take the responsibility of solving it seriously.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; padding:16px 20px; background:rgba(0,184,160,0.05); border:1px solid rgba(0,184,160,0.15); border-radius:3px;">
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;">TECH STACK</div>
+          <div style="font-size:13px; color:var(--slate); line-height:1.7;">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · Anthropic Claude API</div>
+        </div>
+      </div>
+
+      <div class="careers-right reveal">
+        <div style="margin-bottom:32px;">
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;">Open Roles</div>
+          <div class="careers-roles">
+            <a href="mailto:careers@rhofin.com?subject=Application — Full Stack Engineer" class="careers-role">
+              <div class="careers-role-info">
+                <div class="careers-role-title">Full Stack Engineer</div>
+                <div class="careers-role-meta">Engineering · Remote-first · Senior</div>
+              </div>
+              <span class="careers-role-arrow">→</span>
+            </a>
+            <a href="mailto:careers@rhofin.com?subject=Application — Trade Finance Analyst" class="careers-role">
+              <div class="careers-role-info">
+                <div class="careers-role-title">Trade Finance Analyst</div>
+                <div class="careers-role-meta">Finance · Remote-first · Mid–Senior</div>
+              </div>
+              <span class="careers-role-arrow">→</span>
+            </a>
+            <a href="mailto:careers@rhofin.com?subject=Application — Compliance Officer" class="careers-role">
+              <div class="careers-role-info">
+                <div class="careers-role-title">Compliance &amp; AML Officer</div>
+                <div class="careers-role-meta">Compliance · US · Senior</div>
+              </div>
+              <span class="careers-role-arrow">→</span>
+            </a>
+            <a href="mailto:careers@rhofin.com?subject=Application — Business Development" class="careers-role">
+              <div class="careers-role-info">
+                <div class="careers-role-title">Head of Business Development</div>
+                <div class="careers-role-meta">Commercial · Remote-first · Senior</div>
+              </div>
+              <span class="careers-role-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="careers-eoi">
+          <h3>Don't see your role?</h3>
+          <p>We are building from a blank sheet. If you are exceptional at what you do and believe in this mission, send us a note. We read every message.</p>
+          <div class="careers-form">
+            <input type="text" class="careers-input" placeholder="Your name">
+            <input type="email" class="careers-input" placeholder="Email address">
+            <input type="text" class="careers-input" placeholder="What you do (in one sentence)">
+            <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleEOI(event)">
+              Send Expression of Interest →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-brand-logo">Rhofin</span>
+      <p class="footer-brand-desc">
+        API-driven middleware connecting logistics platforms with institutional lenders. Enabling faster, evidence-based trade finance decisions through real-time shipment data.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#problem">How it Works</a></li>
+        <li><a href="#" onclick="openModal(); return false;">Request Access</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#careers">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@rhofin.com">hello@rhofin.com</a></li>
+        <li><a href="mailto:press@rhofin.com">press@rhofin.com</a></li>
+        <li><a href="mailto:careers@rhofin.com">careers@rhofin.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      <p style="font-size:13px; color:var(--slate); margin-bottom:6px;">Rhofin Inc. · 221 W 9th St #180 · Wilmington, DE 19801</p>
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="#" style="font-size:12px; color:var(--slate); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color=''">Privacy Policy</a>
+        <a href="#" style="font-size:12px; color:var(--slate); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color=''">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-socials">
+      <a href="#" class="footer-social" title="X / Twitter">𝕏</a>
+      <a href="#" class="footer-social" title="LinkedIn">in</a>
+    </div>
+  </div>
+
+  <div class="footer-disclaimer">
+    Rhofin Inc. is a software technology provider in development stage. We are not a bank, licensed lender, or money transmitter. Rhofin provides data connectivity infrastructure only and does not process payments, hold customer funds, or facilitate money movement. The platform is currently pre-revenue with no active financial transactions or fund custody. All future financial services enabled by our software infrastructure will be performed exclusively by licensed and regulated financial institutions.
+  </div>
+</footer>
+
+<!-- ── MODAL ────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Request a Briefing</h3>
+    <p>We brief a limited number of institutional partners and potential lenders. Tell us about your organisation and we'll be in touch within 48 hours.</p>
+    <div class="modal-form" id="modal-form">
+      <input type="text" placeholder="Full name" id="m-name">
+      <input type="text" placeholder="Organisation" id="m-org">
+      <input type="email" placeholder="Business email" id="m-email">
+      <select id="m-type">
+        <option value="" disabled selected>I am a...</option>
+        <option>Institutional lender / bank</option>
+        <option>Trade finance fund</option>
+        <option>Logistics company</option>
+        <option>Potential supplier</option>
+        <option>Investor</option>
+        <option>Press / media</option>
+        <option>Other</option>
+      </select>
+      <textarea class="careers-input" rows="3" placeholder="Brief note on what you'd like to discuss" style="resize:none; font-family:var(--font-body);"></textarea>
+      <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleModalSubmit()">
+        Submit Request →
+      </button>
+    </div>
+    <div id="modal-success" style="display:none; text-align:center; padding:20px 0;">
+      <div style="font-size:40px; margin-bottom:16px;">✓</div>
+      <div style="font-family:var(--font-display); font-size:24px; font-weight:600; margin-bottom:8px;">Thank you.</div>
+      <div style="color:var(--slate); font-size:14px;">We'll be in touch within 48 hours.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Modal
+function openModal()  { document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal() { document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function handleModalSubmit() {
+  const name  = document.getElementById('m-name').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  document.getElementById('modal-form').style.display = 'none';
+  document.getElementById('modal-success').style.display = 'block';
+  setTimeout(closeModal, 2500);
+}
+
+function handleEOI(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = '✓ Received — we\'ll be in touch';
+  btn.style.background = 'var(--teal-dim)';
+  btn.disabled = true;
+}
+
+// Smooth anchor scroll with offset for fixed nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

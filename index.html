@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhofin — Trade Finance Infrastructure</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Rhofin — API-driven middleware connecting logistics platforms with institutional lenders. Real-time trade finance infrastructure.">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Rhofin — Trade Finance Infrastructure">
+  <meta property="og:description" content="Rhofin — API-driven middleware connecting logistics platforms with institutional lenders. Real-time trade finance infrastructure.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- ── NAV ───────────────────────────────────────────────────── -->
+  <nav id="nav">
+    <a class="nav-logo" href="#">
+      <span class="nav-logo-dot"></span>
+      Rhofin
+    </a>
+    <ul class="nav-links">
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#milestones">Milestones</a></li>
+      <li><a href="#careers">Careers</a></li>
+      <li><a href="#" class="nav-cta" id="nav-cta-btn">Get in Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-grid"></div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">$15T+</div>
+        <div class="hero-stat-label">Annual trade finance gap</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">FCL/LCL</div>
+        <div class="hero-stat-label">Cargo types financed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Q2 '26</div>
+        <div class="hero-stat-label">First live transactions</div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">TMS + ERP · Risk Intelligence · Delaware Inc.</div>
+      <h1 class="hero-h1">
+        Making global supply<br>
+        chains <em>liquid.</em>
+      </h1>
+      <p class="hero-sub">
+        Rhofin connects TMS logistics data with ERP financial signals, giving institutional lenders a unified, real-time view of shipment and counterparty risk — enabling evidence-based credit decisions in minutes, not days.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" id="hero-briefing-btn">
+          Request a Briefing
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#technology" class="btn-secondary">
+          See how it works
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ── TICKER ────────────────────────────────────────────────── -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Real-time shipment data</span>
+      <span class="ticker-item">API-first infrastructure</span>
+      <span class="ticker-item">Institutional lender connectivity</span>
+      <span class="ticker-item">Documents against payment</span>
+      <span class="ticker-item">KYB &amp; AML compliance</span>
+      <span class="ticker-item">TBML monitoring</span>
+      <span class="ticker-item">Supply chain finance</span>
+      <span class="ticker-item">Delaware corporation</span>
+      <span class="ticker-item">TMS data ingestion</span>
+      <span class="ticker-item">ERP signal fusion</span>
+      <span class="ticker-item">Unified risk intelligence</span>
+      <!-- Duplicate set for seamless loop -->
+      <span class="ticker-item">Real-time shipment data</span>
+      <span class="ticker-item">API-first infrastructure</span>
+      <span class="ticker-item">Institutional lender connectivity</span>
+      <span class="ticker-item">Documents against payment</span>
+      <span class="ticker-item">KYB &amp; AML compliance</span>
+      <span class="ticker-item">TBML monitoring</span>
+      <span class="ticker-item">Supply chain finance</span>
+      <span class="ticker-item">Delaware corporation</span>
+      <span class="ticker-item">TMS data ingestion</span>
+      <span class="ticker-item">ERP signal fusion</span>
+      <span class="ticker-item">Unified risk intelligence</span>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM / SOLUTION ────────────────────────────────────── -->
+  <section id="problem">
+    <div class="problem-grid reveal">
+      <div class="problem-side">
+        <span class="section-label"><span class="section-line"></span>The Problem</span>
+        <div class="problem-title">Trade finance runs on <strong>stale data and manual processes.</strong></div>
+        <div class="problem-items">
+          <div class="problem-item">
+            <div class="problem-icon red">📄</div>
+            <div>
+              <div class="problem-item-title">Static document review</div>
+              <div class="problem-item-desc">Lenders rely on PDFs and paper trails weeks after shipments move. By the time credit decisions are made, the underlying risk has already changed.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon red">⏳</div>
+            <div>
+              <div class="problem-item-title">Days-long approval cycles</div>
+              <div class="problem-item-desc">Manual verification, siloed data, and legacy banking systems mean suppliers wait 48–72 hours for decisions that should take minutes.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon red">🔍</div>
+            <div>
+              <div class="problem-item-title">Invisible logistics risk</div>
+              <div class="problem-item-desc">Lenders have no view into shipment status, port congestion, carrier performance, or delivery confirmation — the signals that matter most.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-side">
+        <span class="section-label"><span class="section-line"></span>The Solution</span>
+        <div class="problem-title">Rhofin makes the supply chain <strong>legible to capital.</strong></div>
+        <div class="problem-items">
+          <div class="problem-item">
+            <div class="problem-icon teal">⚡</div>
+            <div>
+              <div class="problem-item-title">TMS + ERP data fusion</div>
+              <div class="problem-item-desc">Rhofin ingests live shipment data from TMS platforms alongside ERP financial and operational signals — creating a unified risk picture that neither dataset can provide alone.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon teal">🔗</div>
+            <div>
+              <div class="problem-item-title">Lender middleware layer</div>
+              <div class="problem-item-desc">Rhofin's API translates logistics signals into structured credit intelligence — plugging directly into lenders' existing risk and decisioning systems.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon teal">🛡️</div>
+            <div>
+              <div class="problem-item-title">Compliance-grade data</div>
+              <div class="problem-item-desc">Every data point is timestamped, audit-trailed, and screened through our KYB and TBML monitoring framework — giving lenders evidence, not assertions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ── TECHNOLOGY ────────────────────────────────────────────── -->
+  <section id="technology">
+    <div class="tech-inner">
+
+      <div class="tech-header reveal">
+        <div>
+          <span class="section-label"><span class="section-line"></span>Technology</span>
+          <h2 class="section-title">Built for institutional<br><strong>infrastructure.</strong></h2>
+        </div>
+        <p class="section-intro" style="max-width:380px;">
+          Rhofin is API-first by design. Our middleware integrates with logistics networks on one side and credit decisioning systems on the other — without requiring either to change their stack.
+        </p>
+      </div>
+
+      <div class="tech-flow reveal">
+        <div class="tech-node">
+          <div class="tech-node-num">01 / LOGISTICS LAYER</div>
+          <span class="tech-node-icon">🚢</span>
+          <div class="tech-node-title">Freight &amp; Logistics Platforms</div>
+          <div class="tech-node-desc">Real-time connections to freight forwarders, ocean carriers, and logistics management platforms. BOL status, delivery confirmation, port data.</div>
+        </div>
+        <div class="tech-arrow">
+          <svg viewBox="0 0 28 10" fill="none"><path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tech-node tech-node-center">
+          <div class="tech-node-num">02 / RHOFIN PLATFORM</div>
+          <span class="tech-node-icon">⚙️</span>
+          <div class="tech-node-title">Rhofin Middleware</div>
+          <div class="tech-node-desc">Fuses TMS shipment data with ERP financial signals into structured credit intelligence. KYB onboarding, TBML monitoring, invoice verification, and document control (D/P mechanics) — all accessible via a single unified API.</div>
+        </div>
+        <div class="tech-arrow">
+          <svg viewBox="0 0 28 10" fill="none"><path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tech-node">
+          <div class="tech-node-num">03 / CAPITAL LAYER</div>
+          <span class="tech-node-icon">🏦</span>
+          <div class="tech-node-title">Institutional Lenders</div>
+          <div class="tech-node-desc">Banks, fronting institutions, and trade finance funds receive structured, compliance-ready credit intelligence — enabling faster, evidence-based decisions.</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="bad">Without Rhofin</th>
+              <th class="good">With Rhofin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Risk data sources</td>
+              <td class="bad">TMS and ERP siloed, never reconciled</td>
+              <td class="good">TMS + ERP fused into a single risk signal</td>
+            </tr>
+            <tr>
+              <td>Shipment visibility</td>
+              <td class="bad">PDFs and email threads, days late</td>
+              <td class="good">Live API feed, real-time status</td>
+            </tr>
+            <tr>
+              <td>KYB / AML screening</td>
+              <td class="bad">Manual, inconsistent, undocumented</td>
+              <td class="good">Automated, timestamped, audit-ready</td>
+            </tr>
+            <tr>
+              <td>Credit decision time</td>
+              <td class="bad">48–72 hours</td>
+              <td class="good">Sub-hour with structured data</td>
+            </tr>
+            <tr>
+              <td>TBML monitoring</td>
+              <td class="bad">Periodic manual review</td>
+              <td class="good">Continuous, scored, flagged automatically</td>
+            </tr>
+            <tr>
+              <td>Document control (D/P)</td>
+              <td class="bad">Fragmented across parties</td>
+              <td class="good">Centralised, release-gated on payment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TRACTION ──────────────────────────────────────────────── -->
+  <div id="traction" class="reveal">
+    <div class="traction-inner">
+      <div class="traction-item">
+        <div class="traction-num">$15T</div>
+        <div class="traction-label">Annual trade finance gap globally</div>
+      </div>
+      <div class="traction-divider"></div>
+      <div class="traction-item">
+        <div class="traction-num">Jan '26</div>
+        <div class="traction-label">Delaware incorporation</div>
+      </div>
+      <div class="traction-divider"></div>
+      <div class="traction-item">
+        <div class="traction-num">Q2 '26</div>
+        <div class="traction-label">First live US transactions</div>
+      </div>
+      <div class="traction-divider"></div>
+      <div class="traction-item">
+        <div class="traction-num">Allcargo</div>
+        <div class="traction-label">First strategic 3PL partner</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LEADERSHIP ────────────────────────────────────────────── -->
+  <section id="leadership">
+    <div class="leadership-inner">
+
+      <div class="leadership-header reveal">
+        <span class="section-label"><span class="section-line"></span>Leadership &amp; Board</span>
+        <h2 class="section-title">Institutional pedigree.<br><strong>Operator instinct.</strong></h2>
+        <p class="section-intro">Rhofin is built by practitioners who have operated at the intersection of global trade, institutional finance, and large-scale logistics infrastructure.</p>
+      </div>
+
+      <div class="board-grid reveal">
+
+        <!-- Christoph Gugelmann — Founder & CEO -->
+        <div class="board-card">
+          <div class="board-card-photo-wrap photo-christoph">
+            <img src="assets/images/Christoph Gugelmann.png" alt="Christoph Gugelmann"
+                 onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
+          </div>
+          <div class="board-card-avatar-fallback" style="display:none;">CG</div>
+          <div class="board-card-body">
+            <div class="board-name">Christoph Gugelmann</div>
+            <div class="board-role">Founder &amp; Chief Executive</div>
+            <p class="board-bio">Founder of Tradeteq and former Goldman Sachs trade finance desk lead, with 25 years structuring institutional credit across global supply chains.</p>
+          </div>
+          <div class="board-logos">
+            <img src="assets/images/goldman_sachs_logo.jpg" alt="Goldman Sachs">
+            <img src="assets/images/morgan_stanley_logo.jpg" alt="Morgan Stanley">
+            <img src="assets/images/bank_of_america_logo.jpg" alt="Bank of America">
+            <img src="assets/images/trafigura_logo.jpg" alt="Trafigura">
+            <img src="assets/images/tradeteq_logo.jpg" alt="Tradeteq">
+          </div>
+        </div>
+
+        <!-- Jason MacRae — Amazon background -->
+        <div class="board-card">
+          <div class="board-card-photo-wrap photo-jason">
+            <img src="assets/images/jason-macrae-410x533-0_orig.jpg" alt="Jason MacRae"
+                 onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
+          </div>
+          <div class="board-card-avatar-fallback" style="display:none;">JM</div>
+          <div class="board-card-body">
+            <div class="board-name">Jason MacRae</div>
+            <div class="board-role">E-Commerce &amp; Supply Chain Infrastructure</div>
+            <p class="board-bio">Senior Amazon executive with deep expertise in global e-commerce logistics, fulfilment infrastructure, and data-driven supply chain operations at scale.</p>
+          </div>
+          <div class="board-logos">
+            <img src="assets/images/amazon_logo.jpg" alt="Amazon">
+            <img src="assets/images/morgan_stanley_logo.jpg" alt="Morgan Stanley">
+          </div>
+        </div>
+
+        <!-- Vaishnav Shetty — Allcargo background -->
+        <div class="board-card">
+          <div class="board-card-photo-wrap photo-vaishnav">
+            <img src="assets/images/Vaishnav Shetty.jpg" alt="Vaishnav Shetty"
+                 onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
+          </div>
+          <div class="board-card-avatar-fallback" style="display:none;">VS</div>
+          <div class="board-card-body">
+            <div class="board-name">Vaishnav Shetty</div>
+            <div class="board-role">Global Logistics &amp; Freight</div>
+            <p class="board-bio">Senior Allcargo Group leader bringing two decades of NVOCC, ocean freight, and multimodal logistics relationships across three continents.</p>
+          </div>
+          <div class="board-logos">
+            <img src="assets/images/allcargo_logistics_logo.jpg" alt="Allcargo Group">
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ── MILESTONES ────────────────────────────────────────────── -->
+  <section id="milestones">
+    <div class="milestones-inner">
+
+      <div class="milestones-header reveal">
+        <span class="section-label"><span class="section-line"></span>Milestones</span>
+        <h2 class="section-title">Building in <strong>public.</strong></h2>
+        <p class="section-intro">We are transparent about where we are. Here is what we have done, what we are building, and where we are going.</p>
+      </div>
+
+      <div class="milestones-track reveal">
+
+        <div class="milestone">
+          <div class="milestone-date">Jan 2026</div>
+          <div class="milestone-content">
+            <div class="milestone-title">Company incorporated</div>
+            <div class="milestone-desc">Rhofin Inc. registered in Delaware. Founding team assembled at the intersection of institutional trade finance, logistics infrastructure, and financial technology.</div>
+            <span class="milestone-status status-done">Completed</span>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="milestone-date">Q1 2026</div>
+          <div class="milestone-content">
+            <div class="milestone-title">Strategic collaboration with Allcargo Global</div>
+            <div class="milestone-desc">Signed strategic collaboration with Allcargo Global — one of the world's largest NVOCCs — to provide FCL and LCL cargo financing across their freight network. First institutional data partnership confirmed.</div>
+            <span class="milestone-status status-done">Completed</span>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="milestone-date">Q2 2026</div>
+          <div class="milestone-content">
+            <div class="milestone-title">Pilot transactions — US market</div>
+            <div class="milestone-desc">First live transactions processed through the Rhofin platform for founding customers in the United States. TMS and ERP data fusion powering real-time credit decisions on active shipments.</div>
+            <span class="milestone-status status-progress">In Progress</span>
+          </div>
+        </div>
+
+        <div class="milestone upcoming">
+          <div class="milestone-date">Q3 2026</div>
+          <div class="milestone-content">
+            <div class="milestone-title">Seed fundraising round</div>
+            <div class="milestone-desc">Seed raise to accelerate platform development, expand the lender network, and grow the commercial team. Capital deployed against a pipeline of signed logistics partnerships.</div>
+            <span class="milestone-status status-upcoming">Upcoming</span>
+          </div>
+        </div>
+
+        <div class="milestone upcoming">
+          <div class="milestone-date">Q4 2026</div>
+          <div class="milestone-content">
+            <div class="milestone-title">3PL network expansion</div>
+            <div class="milestone-desc">Active engagement with additional third-party logistics providers (3PLs) to broaden the cargo financing network beyond the initial Allcargo collaboration. Target of three new 3PL partnerships by year end.</div>
+            <span class="milestone-status status-upcoming">Planned</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ── CAREERS ───────────────────────────────────────────────── -->
+  <section id="careers">
+    <div class="careers-inner">
+
+      <div class="leadership-header reveal">
+        <span class="section-label"><span class="section-line"></span>Careers</span>
+        <h2 class="section-title">Join us at the<br><strong>foundation layer.</strong></h2>
+        <p class="section-intro">We are a small team building infrastructure for a $15 trillion market. Every hire shapes how we build — and what we build next.</p>
+      </div>
+
+      <div class="careers-split">
+
+        <div class="careers-left reveal">
+          <div class="careers-values">
+            <div class="careers-value">
+              <div class="careers-value-icon">🔧</div>
+              <div>
+                <div class="careers-value-title">Infrastructure mindset</div>
+                <div class="careers-value-desc">We build for reliability, auditability, and scale. Every line of code will eventually process institutional capital.</div>
+              </div>
+            </div>
+            <div class="careers-value">
+              <div class="careers-value-icon">🌍</div>
+              <div>
+                <div class="careers-value-title">Global by default</div>
+                <div class="careers-value-desc">Trade finance is inherently cross-border. We design for complexity — multiple jurisdictions, currencies, and regulatory regimes from day one.</div>
+              </div>
+            </div>
+            <div class="careers-value">
+              <div class="careers-value-icon">⚡</div>
+              <div>
+                <div class="careers-value-title">Speed with rigour</div>
+                <div class="careers-value-desc">Pre-revenue doesn't mean pre-standards. We move fast on product decisions and slowly on compliance and security ones.</div>
+              </div>
+            </div>
+            <div class="careers-value">
+              <div class="careers-value-icon">🎯</div>
+              <div>
+                <div class="careers-value-title">Mission-serious</div>
+                <div class="careers-value-desc">The $15 trillion trade finance gap is a real problem that affects real supply chains. We take the responsibility of solving it seriously.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tech-stack-box">
+            <div class="tech-stack-label">TECH STACK</div>
+            <div class="tech-stack-list">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · Anthropic Claude API</div>
+          </div>
+        </div>
+
+        <div class="careers-right reveal">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;">Open Roles</div>
+            <div class="careers-roles">
+              <a href="mailto:careers@rhofin.com?subject=Full Stack Engineer Application" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Full Stack Engineer</div>
+                  <div class="careers-role-meta">Engineering · Remote-first · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Trade Finance Analyst Application" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Trade Finance Analyst</div>
+                  <div class="careers-role-meta">Finance · Remote-first · Mid–Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Compliance %26 AML Officer Application" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Compliance &amp; AML Officer</div>
+                  <div class="careers-role-meta">Compliance · US · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Head of Business Development Application" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Head of Business Development</div>
+                  <div class="careers-role-meta">Commercial · Remote-first · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+            </div>
+          </div>
+          <div class="careers-eoi">
+            <h3>Don't see your role?</h3>
+            <p>We are building from a blank sheet. If you are exceptional at what you do and believe in this mission, send us a note. We read every message.</p>
+            <div class="careers-form">
+              <input type="text"  class="careers-input" placeholder="Your name"                       id="eoi-name">
+              <input type="email" class="careers-input" placeholder="Email address"                   id="eoi-email">
+              <input type="text"  class="careers-input" placeholder="What you do (in one sentence)"   id="eoi-role">
+              <button class="btn-primary" id="eoi-submit-btn" style="border:none; cursor:pointer; justify-content:center;">
+                Send Expression of Interest →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ───────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-brand-logo">Rhofin</span>
+        <p class="footer-brand-desc">API-driven middleware connecting logistics platforms with institutional lenders. Enabling faster, evidence-based trade finance decisions through real-time shipment data.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#problem">How it Works</a></li>
+          <li><a href="#" id="footer-access-btn">Request Access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#milestones">Milestones</a></li>
+          <li><a href="#careers">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@rhofin.com">hello@rhofin.com</a></li>
+          <li><a href="mailto:invest@rhofin.com">invest@rhofin.com</a></li>
+          <li><a href="mailto:careers@rhofin.com">careers@rhofin.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p style="font-size:13px; color:var(--slate); margin-bottom:6px;">Rhofin Inc. · 221 W 9th St #180 · Wilmington, DE 19801</p>
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+          <a href="privacy-policy.html" style="font-size:12px; color:var(--slate); text-decoration:none;">Privacy Policy</a>
+          <a href="#" style="font-size:12px; color:var(--slate); text-decoration:none;">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://x.com/RhofinHQ" target="_blank" rel="noopener noreferrer" class="footer-social" title="X / Twitter">𝕏</a>
+        <a href="https://www.linkedin.com/company/rhofin/about/" target="_blank" rel="noopener noreferrer" class="footer-social" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      Rhofin Inc. is a software technology provider in development stage. We are not a bank, licensed lender, or money transmitter. Rhofin provides data connectivity infrastructure only and does not process payments, hold customer funds, or facilitate money movement. The platform is currently pre-revenue with no active financial transactions or fund custody. All future financial services enabled by our software infrastructure will be performed exclusively by licensed and regulated financial institutions.
+    </div>
+  </footer>
+
+  <!-- ── MODAL ────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modal-close-btn">×</button>
+      <h3>Request a Briefing</h3>
+      <p>We brief a limited number of institutional partners and potential lenders. Tell us about your organisation and we'll be in touch within 48 hours.</p>
+      <div class="modal-form" id="modal-form">
+        <input type="text"  placeholder="Full name"        id="m-name">
+        <input type="text"  placeholder="Organisation"     id="m-org">
+        <input type="email" placeholder="Business email"   id="m-email">
+        <select id="m-type">
+          <option value="" disabled selected>I am a...</option>
+          <option>Institutional lender / bank</option>
+          <option>Trade finance fund</option>
+          <option>Logistics company</option>
+          <option>Potential supplier</option>
+          <option>Investor</option>
+          <option>Press / media</option>
+          <option>Other</option>
+        </select>
+        <textarea class="careers-input" rows="3" placeholder="Brief note on what you'd like to discuss" id="m-note" style="resize:none; font-family:var(--font-body);"></textarea>
+        <button class="btn-primary" id="modal-submit-btn" style="border:none; cursor:pointer; justify-content:center;">Submit Request →</button>
+      </div>
+      <div id="modal-success" style="display:none; text-align:center; padding:20px 0;">
+        <div style="font-size:40px; margin-bottom:16px;">✓</div>
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:600; margin-bottom:8px;">Thank you.</div>
+        <div style="color:var(--slate); font-size:14px;">We'll be in touch within 48 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

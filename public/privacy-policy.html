@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rhofin Privacy Policy — how we collect, use and protect your data in compliance with GDPR and US privacy law.">
+  <title>Privacy Policy — Rhofin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+
+    /* ── Privacy page layout ─────────────────────────────────── */
+    .privacy-hero {
+      padding: 160px 48px 80px;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    .privacy-hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(0,184,160,0.04) 0%, transparent 100%),
+        linear-gradient(135deg, rgba(7,17,30,1) 0%, rgba(12,27,46,1) 100%);
+    }
+    .privacy-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto;
+    }
+    .privacy-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--teal); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 40px;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .privacy-back:hover { opacity: 1; }
+    .privacy-back svg { width: 14px; }
+
+    .privacy-effective {
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--teal); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .privacy-effective::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--teal);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .privacy-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300; line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .privacy-title strong { font-weight: 600; }
+    .privacy-subtitle {
+      font-size: 16px; font-weight: 300;
+      color: var(--light); line-height: 1.7; max-width: 580px;
+    }
+
+    /* ── Content area ────────────────────────────────────────── */
+    .privacy-body {
+      max-width: 760px; margin: 0 auto;
+      padding: 80px 48px 120px;
+    }
+
+    /* Table of contents */
+    .privacy-toc {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 72px;
+    }
+    .privacy-toc-label {
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--teal); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .privacy-toc ol {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 8px;
+      counter-reset: toc;
+    }
+    .privacy-toc ol li {
+      counter-increment: toc;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .privacy-toc ol li::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--teal-dim); letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .privacy-toc ol li a {
+      font-size: 14px; color: var(--slate);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .privacy-toc ol li a:hover { color: var(--white); }
+
+    /* Sections */
+    .privacy-section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    .privacy-section:last-of-type {
+      border-bottom: none;
+    }
+    .privacy-section-num {
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--teal); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .privacy-section h2 {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 600;
+      margin-bottom: 20px; line-height: 1.2;
+    }
+    .privacy-section p {
+      font-size: 14px; color: var(--light);
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .privacy-section p:last-child { margin-bottom: 0; }
+
+    /* Rights list */
+    .privacy-rights {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-top: 8px;
+    }
+    .privacy-right-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 20px;
+      border: 1px solid var(--line); border-radius: 4px;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .privacy-right-item:hover {
+      border-color: rgba(0,184,160,0.2);
+      background: rgba(0,184,160,0.03);
+    }
+    .privacy-right-icon {
+      width: 32px; height: 32px; border-radius: 3px; flex-shrink: 0;
+      background: rgba(0,184,160,0.08);
+      border: 1px solid rgba(0,184,160,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .privacy-right-title {
+      font-weight: 600; font-size: 13px;
+      margin-bottom: 3px; color: var(--white);
+    }
+    .privacy-right-desc {
+      font-size: 13px; color: var(--slate); line-height: 1.6;
+    }
+
+    /* Purposes list */
+    .privacy-purposes {
+      display: flex; flex-direction: column; gap: 3px;
+      margin-top: 8px;
+    }
+    .privacy-purpose {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 14px 18px;
+      border-left: 2px solid rgba(0,184,160,0.3);
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.2s;
+    }
+    .privacy-purpose:hover { border-left-color: var(--teal); }
+    .privacy-purpose-label {
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--teal); text-transform: uppercase;
+      letter-spacing: 0.1em; min-width: 120px;
+      padding-top: 2px; flex-shrink: 0;
+    }
+    .privacy-purpose-text {
+      font-size: 13px; color: var(--slate); line-height: 1.65;
+    }
+
+    /* Highlight box */
+    .privacy-highlight {
+      padding: 24px 28px;
+      background: rgba(0,184,160,0.04);
+      border: 1px solid rgba(0,184,160,0.2);
+      border-radius: 4px;
+      margin: 24px 0;
+    }
+    .privacy-highlight p {
+      font-size: 13px; color: var(--light);
+      line-height: 1.75; margin: 0;
+    }
+    .privacy-highlight strong { color: var(--white); }
+
+    /* Contact box */
+    .privacy-contact-box {
+      padding: 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-top: 16px;
+    }
+    .privacy-contact-row {
+      display: flex; align-items: baseline; gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .privacy-contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .privacy-contact-row:first-child { padding-top: 0; }
+    .privacy-contact-key {
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--teal); letter-spacing: 0.1em;
+      text-transform: uppercase; min-width: 80px; flex-shrink: 0;
+    }
+    .privacy-contact-val { color: var(--light); }
+    .privacy-contact-val a {
+      color: var(--teal); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .privacy-contact-val a:hover { color: var(--teal2); }
+
+    /* Footer note */
+    .privacy-footer-note {
+      margin-top: 72px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .privacy-footer-note p {
+      font-size: 12px; color: var(--slate); margin: 0;
+    }
+    .privacy-footer-note a {
+      color: var(--teal); text-decoration: none;
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .privacy-footer-note a:hover { color: var(--teal2); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .privacy-hero { padding: 120px 24px 60px; }
+      .privacy-body { padding: 60px 24px 80px; }
+      .privacy-purpose-label { min-width: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a class="nav-logo" href="/">
+    <span class="nav-logo-dot"></span>
+    Rhofin
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#technology">Technology</a></li>
+    <li><a href="/#leadership">Leadership</a></li>
+    <li><a href="/#milestones">Milestones</a></li>
+    <li><a href="/#careers">Careers</a></li>
+    <li><a href="/" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<div class="privacy-hero">
+  <div class="privacy-hero-inner">
+    <a href="/" class="privacy-back">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Home
+    </a>
+    <div class="privacy-effective">Effective Date: January 2026</div>
+    <h1 class="privacy-title">Privacy <strong>Policy</strong></h1>
+    <p class="privacy-subtitle">
+      We collect only what we need, protect what we hold, and respect your right to control your personal data — in compliance with US privacy law and the UK/EU General Data Protection Regulation.
+    </p>
+  </div>
+</div>
+
+<!-- ── BODY ────────────────────────────────────────────────────── -->
+<div class="privacy-body">
+
+  <!-- Table of contents -->
+  <div class="privacy-toc">
+    <div class="privacy-toc-label">Contents</div>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#controller">Data Controller</a></li>
+      <li><a href="#collection">Information We Collect</a></li>
+      <li><a href="#use">How We Use Your Information</a></li>
+      <li><a href="#sharing">Data Sharing &amp; International Transfers</a></li>
+      <li><a href="#rights">Your Rights</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. Introduction -->
+  <div class="privacy-section" id="introduction">
+    <div class="privacy-section-num">01 / Introduction</div>
+    <h2>Who we are and why this matters</h2>
+    <p>
+      Rhofin Inc. ("we," "us," or "our") is a Delaware corporation building API-driven middleware for institutional trade finance. We are committed to protecting your privacy and ensuring the security of your personal data in compliance with US Data Privacy laws and the UK/EU General Data Protection Regulation (GDPR).
+    </p>
+    <p>
+      This Privacy Policy explains what personal data we collect, why we collect it, how we use and protect it, and what rights you have in relation to it. It applies to all individuals who interact with our website, request a briefing, or express interest in the Rhofin platform.
+    </p>
+    <div class="privacy-highlight">
+      <p>We do not sell your personal data. We do not engage in behavioural advertising. We collect only the minimum information necessary to operate our platform and communicate with you.</p>
+    </div>
+  </div>
+
+  <!-- 2. Data Controller -->
+  <div class="privacy-section" id="controller">
+    <div class="privacy-section-num">02 / Data Controller</div>
+    <h2>Who is responsible for your data</h2>
+    <p>
+      The data controller responsible for your information is Rhofin Inc., a Delaware corporation. As data controller, we determine the purposes and means of processing your personal data and are accountable for its protection under applicable law.
+    </p>
+    <p>
+      For any privacy inquiries, to exercise your rights, or to raise a concern, please contact our designated Data Protection contact at <a href="mailto:team@rhofin.com" style="color:var(--teal); text-decoration:none;">team@rhofin.com</a>. We aim to respond to all privacy requests within 30 days.
+    </p>
+  </div>
+
+  <!-- 3. Information We Collect -->
+  <div class="privacy-section" id="collection">
+    <div class="privacy-section-num">03 / Information We Collect</div>
+    <h2>What we collect and why</h2>
+    <p>We collect only the minimum data necessary to provide our services and manage our waitlist. The categories of data we process are:</p>
+
+    <div class="privacy-purposes" style="margin-top: 20px;">
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Identity &amp; Contact</div>
+        <div class="privacy-purpose-text">First name, last name, email address, and company name — provided voluntarily when you submit a briefing request, expression of interest, or contact form.</div>
+      </div>
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Technical Data</div>
+        <div class="privacy-purpose-text">IP address, browser type, device information, and interaction data collected automatically via standard web server logs to ensure site security, stability, and performance.</div>
+      </div>
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Communication Data</div>
+        <div class="privacy-purpose-text">Records of correspondence when you contact us by email, including your message content, to enable us to respond accurately and maintain records of our interactions.</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 24px;">
+      We do not collect sensitive personal data (such as financial account details, government identifiers, or biometric data) through this website. Any data provided to us through the Rhofin platform in a future commercial context will be governed by a separate Data Processing Agreement.
+    </p>
+  </div>
+
+  <!-- 4. How We Use Your Information -->
+  <div class="privacy-section" id="use">
+    <div class="privacy-section-num">04 / How We Use Your Information</div>
+    <h2>Lawful purposes for processing</h2>
+    <p>We process your data strictly for the following lawful purposes under GDPR Article 6 and applicable US state privacy frameworks:</p>
+
+    <div class="privacy-purposes" style="margin-top: 20px;">
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Service Provision</div>
+        <div class="privacy-purpose-text">To manage your position on our priority waitlist, respond to briefing requests, and provide access to the Rhofin platform when it becomes available. Lawful basis: performance of a contract / legitimate interests.</div>
+      </div>
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Communication</div>
+        <div class="privacy-purpose-text">To send you product updates, launch notifications, and relevant institutional insights where you have expressly consented or where we have a legitimate interest in keeping you informed. Lawful basis: consent / legitimate interests.</div>
+      </div>
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Compliance</div>
+        <div class="privacy-purpose-text">To comply with applicable legal obligations, enforce our terms of service, and prevent, detect, and investigate fraud or other unlawful activity. Lawful basis: legal obligation.</div>
+      </div>
+      <div class="privacy-purpose">
+        <div class="privacy-purpose-label">Site Security</div>
+        <div class="privacy-purpose-text">To monitor and protect the security and integrity of our website and infrastructure. Technical data is processed for this purpose on a legitimate interest basis.</div>
+      </div>
+    </div>
+
+    <div class="privacy-highlight" style="margin-top: 28px;">
+      <p>We will never use your data for automated decision-making or profiling that produces legal or similarly significant effects. We will never share your data with advertisers or data brokers.</p>
+    </div>
+  </div>
+
+  <!-- 5. Data Sharing & Transfers -->
+  <div class="privacy-section" id="sharing">
+    <div class="privacy-section-num">05 / Data Sharing &amp; International Transfers</div>
+    <h2>Who we share data with</h2>
+    <p>
+      Your data is processed primarily in the United States by Rhofin Inc. <strong style="color:var(--white);">We do not sell your personal data to third parties under any circumstances.</strong>
+    </p>
+    <p>
+      We may share data with a limited number of trusted third-party service providers — such as cloud hosting infrastructure, email delivery, and security monitoring services — solely for the purpose of operating our platform. These providers are contractually bound to process your data only on our instructions and in accordance with applicable privacy law.
+    </p>
+    <p>
+      For data originating from the United Kingdom or the European Economic Area (EEA), we ensure appropriate safeguards are in place for any international transfer. Where data is transferred to the United States or other third countries, we rely on Standard Contractual Clauses (SCCs) approved by the European Commission as the primary transfer mechanism, supplemented where appropriate by technical and organisational measures.
+    </p>
+    <div class="privacy-highlight">
+      <p>We do not transfer your data to any country that does not provide an adequate level of protection without first ensuring that appropriate contractual or legal safeguards are in place.</p>
+    </div>
+  </div>
+
+  <!-- 6. Your Rights -->
+  <div class="privacy-section" id="rights">
+    <div class="privacy-section-num">06 / Your Rights</div>
+    <h2>Control over your personal data</h2>
+    <p>Under GDPR and applicable US privacy laws (including CCPA, VCDPA, and equivalent state statutes), you have the following rights regarding your personal data. To exercise any of these rights, email us at <a href="mailto:team@rhofin.com" style="color:var(--teal);text-decoration:none;">team@rhofin.com</a>. We will respond within 30 days.</p>
+
+    <div class="privacy-rights">
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">👁</div>
+        <div>
+          <div class="privacy-right-title">Right of Access</div>
+          <div class="privacy-right-desc">You may request a copy of all personal data we hold about you, including information on how it is being processed and any third parties with whom it has been shared.</div>
+        </div>
+      </div>
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">✏️</div>
+        <div>
+          <div class="privacy-right-title">Right to Rectification</div>
+          <div class="privacy-right-desc">You may ask us to correct any inaccurate or incomplete personal data we hold about you. We will action corrections promptly and without undue delay.</div>
+        </div>
+      </div>
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">🗑</div>
+        <div>
+          <div class="privacy-right-title">Right to Erasure ("Right to be Forgotten")</div>
+          <div class="privacy-right-desc">You may request the deletion of your personal data. We will comply unless we are required by law to retain it or have a legitimate overriding interest in doing so.</div>
+        </div>
+      </div>
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">⏸</div>
+        <div>
+          <div class="privacy-right-title">Right to Restrict Processing</div>
+          <div class="privacy-right-desc">You may ask us to suspend processing of your data in certain circumstances — for example, while a correction request is being verified.</div>
+        </div>
+      </div>
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">📦</div>
+        <div>
+          <div class="privacy-right-title">Right to Data Portability</div>
+          <div class="privacy-right-desc">Where processing is based on your consent or a contract, you may request your data in a structured, commonly used, machine-readable format.</div>
+        </div>
+      </div>
+      <div class="privacy-right-item">
+        <div class="privacy-right-icon">🚫</div>
+        <div>
+          <div class="privacy-right-title">Right to Object &amp; Opt-Out</div>
+          <div class="privacy-right-desc">You may object to processing based on legitimate interests or direct marketing at any time. You may also unsubscribe from our communications via the link in any email we send.</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 24px; font-size:13px; color:var(--slate);">
+      If you believe we have not handled your personal data in accordance with applicable law, you have the right to lodge a complaint with your relevant supervisory authority — for example, the Information Commissioner's Office (ICO) in the UK, or your state Attorney General's office in the US.
+    </p>
+  </div>
+
+  <!-- 7. Contact -->
+  <div class="privacy-section" id="contact">
+    <div class="privacy-section-num">07 / Contact Us</div>
+    <h2>Get in touch about your data</h2>
+    <p>For any privacy-related enquiry, to exercise your rights, or if you have a concern about how we handle personal data, please reach out to us directly. We take all privacy requests seriously and will respond promptly.</p>
+    <div class="privacy-contact-box">
+      <div class="privacy-contact-row">
+        <span class="privacy-contact-key">Entity</span>
+        <span class="privacy-contact-val">Rhofin Inc.</span>
+      </div>
+      <div class="privacy-contact-row">
+        <span class="privacy-contact-key">Address</span>
+        <span class="privacy-contact-val">221 W 9th St #180, Wilmington, DE 19801, USA</span>
+      </div>
+      <div class="privacy-contact-row">
+        <span class="privacy-contact-key">Email</span>
+        <span class="privacy-contact-val"><a href="mailto:team@rhofin.com">team@rhofin.com</a></span>
+      </div>
+      <div class="privacy-contact-row">
+        <span class="privacy-contact-key">Response</span>
+        <span class="privacy-contact-val">Within 30 days of receipt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div class="privacy-footer-note">
+    <p>© 2026 Rhofin Inc. All rights reserved. This policy was last reviewed January 2026.</p>
+    <a href="/">← Back to Home</a>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+
+</body>
+</html>

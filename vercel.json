@@ -1,8 +1,10 @@
 {
   "version": 2,
   "outputDirectory": "public",
-  "routes": [
-    { "src": "/privacy-policy", "dest": "/privacy-policy.html" },
-    { "src": "/(.*)", "dest": "/index.html" }
+  "rewrites": [
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/platform", "destination": "/platform.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/partners", "destination": "/partners.html" }
   ]
 }

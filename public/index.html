@@ -126,8 +126,8 @@ nav.scrolled {
 .hero-bg {
   position:absolute; inset:0; z-index:0;
   background:
-    linear-gradient(180deg, rgba(7,17,30,0.3) 0%, rgba(7,17,30,0.55) 40%, rgba(7,17,30,0.92) 80%, var(--navy) 100%),
-    url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800&q=80') center/cover no-repeat;
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+    url('assets/images/Cover.jpeg') center/cover no-repeat;
 }
 .hero-bg-grid {
   position:absolute; inset:0; z-index:1;
@@ -192,6 +192,14 @@ h1.hero-h1 strong { font-weight:600; }
 .hero-cta-hint {
   font-size:12px; color:var(--slate);
   letter-spacing:0.04em; text-align:center;
+}
+.hero-btns {
+  display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+  opacity:0; animation: fadeUp 0.8s 0.65s forwards;
+}
+.hero-note {
+  font-size:13px; color:rgba(255,255,255,0.5);
+  font-style:italic; margin-top:8px;
 }
 .btn-primary {
   display:inline-flex; align-items:center; gap:10px;
@@ -376,7 +384,7 @@ h2.section-title strong { font-weight:600; }
 }
 
 /* ── Technology ───────────────────────────────────────────────── */
-#technology { background: var(--navy2); }
+#how-it-works { background: var(--navy2); }
 .tech-inner { max-width:1200px; margin:0 auto; }
 .tech-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:72px; }
 .tech-flow {
@@ -408,6 +416,105 @@ h2.section-title strong { font-weight:600; }
   color:var(--teal);
 }
 .tech-arrow svg { width:28px; opacity:0.5; }
+#technology { background: var(--navy2); }
+.how-note {
+  margin-top:48px; padding:20px 28px;
+  border-left:3px solid var(--teal);
+  background:rgba(0,184,160,0.05); border-radius:0 4px 4px 0;
+  font-size:14px; color:var(--slate); line-height:1.7; max-width:860px;
+}
+.tech-table {
+  width:100%; border-collapse:collapse; margin-top:0;
+}
+.tech-table th, .tech-table td {
+  padding:14px 20px; text-align:left;
+  border-bottom:1px solid var(--line); font-size:14px;
+}
+.tech-table th {
+  font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--slate); font-weight:500; padding-bottom:10px;
+}
+.tech-table td:first-child { color:var(--light); font-weight:500; }
+.tech-table td:nth-child(2) { color:var(--slate); }
+.tech-table td:nth-child(3) { color:var(--teal); font-weight:500; }
+.tech-table tr:last-child td { border-bottom:none; }
+
+/* ── Partners ─────────────────────────────────────────────────── */
+#partners { background: var(--navy); }
+.partners-inner { max-width:1100px; margin:0 auto; }
+.partners-intro { font-size:16px; font-weight:300; color:var(--light); max-width:680px; line-height:1.75; margin-top:16px; }
+
+.partner-logo-grid {
+  display:flex; justify-content:center; align-items:flex-start;
+  gap:48px; flex-wrap:wrap; margin:56px 0;
+}
+.partner-logo-slot {
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.partner-logo-img {
+  width:160px; height:64px; object-fit:contain;
+  filter:grayscale(0.4) brightness(1.3); opacity:0.9;
+  transition:filter 0.3s, opacity 0.3s;
+}
+.partner-logo-img:hover { filter:none; opacity:1; }
+.partner-logo-placeholder {
+  width:160px; height:64px; border:1px dashed rgba(255,255,255,0.12);
+  border-radius:4px; background:rgba(255,255,255,0.02);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; color:var(--slate); letter-spacing:0.04em;
+}
+.partner-logo-status {
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-family:var(--font-mono); color:var(--slate);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+.status-dot-live  { width:6px; height:6px; border-radius:50%; background:#22c55e; flex-shrink:0; }
+.status-dot-soon  { width:6px; height:6px; border-radius:50%; background:var(--slate); flex-shrink:0; }
+
+.partner-spotlight {
+  border:1px solid var(--line); border-radius:6px; padding:40px;
+  margin-bottom:32px; background:rgba(255,255,255,0.015);
+}
+.partner-spotlight-label {
+  font-family:var(--font-mono); font-size:11px; color:var(--teal);
+  letter-spacing:0.12em; text-transform:uppercase; margin-bottom:28px;
+}
+.partner-spotlight-body {
+  display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;
+}
+.partner-spotlight-left-logo {
+  height:40px; object-fit:contain; filter:grayscale(0.4) brightness(1.3);
+  opacity:0.9; margin-bottom:14px; display:block;
+}
+.partner-spotlight-tag {
+  font-family:var(--font-mono); font-size:10px; color:var(--slate);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;
+}
+.partner-spotlight-text { font-size:15px; color:var(--light); line-height:1.8; }
+.partner-spotlight-text p { margin-bottom:14px; }
+.partner-spotlight-text p:last-child { margin-bottom:0; }
+
+.partner-stats { display:flex; flex-direction:column; gap:16px; }
+.partner-stat {
+  padding:20px 24px; border:1px solid var(--line); border-radius:4px;
+  background:rgba(255,255,255,0.02);
+}
+.partner-stat-num {
+  font-family:var(--font-display); font-size:28px; font-weight:600;
+  color:var(--teal); line-height:1; margin-bottom:6px;
+}
+.partner-stat-label {
+  font-family:var(--font-mono); font-size:10px; color:var(--slate);
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+
+.partner-outreach {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:32px; padding:28px 40px; border-radius:6px;
+  background:rgba(255,255,255,0.03); border:1px solid var(--line);
+}
+.partner-outreach-text h4 { font-size:16px; font-weight:600; color:var(--white); margin-bottom:6px; }
+.partner-outreach-text p  { font-size:14px; color:var(--slate); }
 
 /* ── Persona Value Props ──────────────────────────────────────── */
 #personas { background: var(--navy2); }
@@ -488,7 +595,7 @@ h2.section-title strong { font-weight:600; }
 
 /* ── Leadership ───────────────────────────────────────────────── */
 /* ── Leadership ───────────────────────────────────────────────── */
-#leadership { background: var(--navy); }
+#team { background: var(--navy); }
 .leadership-inner { max-width:1200px; margin:0 auto; }
 .leadership-header { margin-bottom:48px; }
 
@@ -511,6 +618,10 @@ h2.section-title strong { font-weight:600; }
 /* Panels */
 .leadership-panel { display:none; }
 .leadership-panel.active { display:block; }
+.team-careers {
+  padding-top:72px; margin-top:56px;
+  border-top:1px solid var(--line);
+}
 
 /* Unified people grid */
 .people-grid {
@@ -938,29 +1049,6 @@ footer {
 }
 .sm-confirm-body { font-size:14px; color:var(--slate); line-height:1.7; margin-bottom:28px; }
 
-/* ── Ticker ───────────────────────────────────────────────────── */
-.ticker-wrap {
-  overflow:hidden; background:rgba(0,184,160,0.05);
-  border-top:1px solid rgba(0,184,160,0.1);
-  border-bottom:1px solid rgba(0,184,160,0.1);
-  padding:12px 0;
-}
-.ticker {
-  display:flex; gap:80px; white-space:nowrap;
-  animation: ticker 30s linear infinite;
-}
-.ticker-item {
-  display:inline-flex; align-items:center; gap:10px;
-  font-family:var(--font-mono); font-size:11px;
-  color:var(--slate); letter-spacing:0.06em; text-transform:uppercase;
-}
-.ticker-item::before {
-  content:''; width:4px; height:4px; border-radius:50%; background:var(--teal);
-}
-@keyframes ticker {
-  from { transform:translateX(0); }
-  to   { transform:translateX(-50%); }
-}
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width:900px) {
@@ -981,6 +1069,8 @@ footer {
   .tech-flow { grid-template-columns:1fr; gap:8px; }
   .tech-arrow { transform:rotate(90deg); }
   .traction-inner { grid-template-columns:1fr 1fr; gap:32px; }
+  .partner-spotlight-body { grid-template-columns:1fr; gap:32px; }
+  .partner-outreach { flex-direction:column; padding:24px; text-align:center; }
   .personas-grid { grid-template-columns:1fr; }
   .casestudy-body { grid-template-columns:1fr; gap:40px; }
   .partner-cta { padding:48px 24px; }
@@ -1001,57 +1091,31 @@ footer {
     Rhofin
   </a>
   <ul class="nav-links">
-    <li><a href="#technology">How It Works</a></li>
-    <li class="nav-hide-mobile"><a href="#partners">For 3PLs</a></li>
-    <li class="nav-hide-mobile"><a href="#investors">For Investors</a></li>
-    <li class="nav-hide-mobile"><a href="#leadership">Team</a></li>
-    <li><a href="#careers">Careers</a></li>
-    <li class="nav-hide-mobile"><a href="#" onclick="openModalAsPartner(); return false;">Partner with us</a></li>
-    <li><a href="#" class="nav-cta-primary" onclick="openShipperModal(); return false;">Check Eligibility</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#" id="nav-cta-btn" class="nav-cta" onclick="openShipperModal(); return false;">Apply for Access</a></li>
   </ul>
 </nav>
 
 <!-- ── HERO ────────────────────────────────────────────────────── -->
 <section id="hero">
   <div class="hero-bg"></div>
-  <div class="hero-bg-grid"></div>
-
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="hero-stat-num">$2.5T+</div>
-      <div class="hero-stat-label">Annual SME trade finance gap</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">60 days</div>
-      <div class="hero-stat-label">Average shipper payment wait</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">2 min</div>
-      <div class="hero-stat-label">Rhofin eligibility check</div>
-    </div>
-  </div>
 
   <div class="hero-content">
+    <div class="hero-tag">Invoice Factoring · Embedded in Your Logistics Network</div>
     <h1 class="hero-h1">
-      The smartest way to<br>
-      <em>fund your freight.</em>
+      Get paid on your shipments.<br>
+      <em>Without the wait.</em>
     </h1>
     <p class="hero-sub">
-      Rhofin embeds flexible financing directly into your 3PL's booking flow — giving you bankable collateral the moment a load is assigned. No banks. No delays. No new relationships to manage.
+      Rhofin provides invoice factoring for shippers moving goods through our logistics network. Submit your invoice today — get a financing decision in hours, not weeks.
     </p>
-    <div class="hero-cta-bar">
-      <div class="hero-cta-input-row">
-        <input
-          type="email"
-          class="hero-cta-input"
-          id="hero-email-input"
-          placeholder="Enter your business email to check eligibility →"
-          autocomplete="email"
-        >
-        <button class="hero-cta-btn" onclick="openShipperModal()">Check Eligibility →</button>
-      </div>
-      <p class="hero-cta-hint">Takes 2 minutes · No credit check to start · Powered by your 3PL's data</p>
+    <div class="hero-btns">
+      <button id="hero-briefing-btn" class="btn-primary" onclick="openShipperModal()">Apply for Early Access →</button>
+      <a href="#how-it-works" class="btn-secondary">See how it works ↓</a>
     </div>
+    <p class="hero-note">We are currently onboarding founding customers. Apply now and go to the front of the queue when we launch.</p>
   </div>
 
   <div class="hero-scroll">
@@ -1060,122 +1124,66 @@ footer {
   </div>
 </section>
 
-<!-- ── TICKER ───────────────────────────────────────────────────── -->
-<div class="ticker-wrap">
-  <div class="ticker">
-    <span class="ticker-item">Embedded invoice financing</span>
-    <span class="ticker-item">3PL-native booking flow</span>
-    <span class="ticker-item">KYB &amp; OFAC compliance</span>
-    <span class="ticker-item">UCC 2022 lien filing</span>
-    <span class="ticker-item">Bankable logistics collateral</span>
-    <span class="ticker-item">Middesk identity verification</span>
-    <span class="ticker-item">ACH same-day payout</span>
-    <span class="ticker-item">Real-time TMS data sync</span>
-    <span class="ticker-item">Institutional-grade receivables</span>
-    <span class="ticker-item">Digital Assets Act 2025</span>
-    <span class="ticker-item">Embedded invoice financing</span>
-    <span class="ticker-item">3PL-native booking flow</span>
-    <span class="ticker-item">KYB &amp; OFAC compliance</span>
-    <span class="ticker-item">UCC 2022 lien filing</span>
-    <span class="ticker-item">Bankable logistics collateral</span>
-    <span class="ticker-item">Middesk identity verification</span>
-    <span class="ticker-item">ACH same-day payout</span>
-    <span class="ticker-item">Real-time TMS data sync</span>
-    <span class="ticker-item">Institutional-grade receivables</span>
-    <span class="ticker-item">Digital Assets Act 2025</span>
-  </div>
-</div>
-
 <!-- ── PROBLEM / SOLUTION ────────────────────────────────────────── -->
 <section id="problem">
   <div class="problem-inner reveal">
 
-    <!-- A: The Shipper's Problem -->
+    <!-- Problem Side -->
     <div class="problem-sub">
-      <span class="section-label"><span class="section-line"></span>The Problem — For Shippers</span>
-      <h2 class="problem-sub-title">Capital locked in transit. <strong>Cash flow running on empty.</strong></h2>
+      <span class="section-label"><span class="section-line"></span>The Problem</span>
+      <h2 class="problem-sub-title">Your goods are moving. <strong>Your cash isn't.</strong></h2>
       <div class="problem-items-grid">
         <div class="problem-item">
           <div class="problem-icon red">📄</div>
           <div>
-            <div class="problem-item-title">Invoices exist. Cash doesn't.</div>
-            <div class="problem-item-desc">3PLs raise invoices for freight services but shippers wait 30–90 days for settlement. Working capital stalls while goods move.</div>
+            <div class="problem-item-title">Invoices that sit for 30–60 days</div>
+            <div class="problem-item-desc">You've shipped the goods. Your buyer has them. But payment terms mean your cash is locked up for weeks — while your next shipment needs funding now.</div>
           </div>
         </div>
         <div class="problem-item">
           <div class="problem-icon red">⏳</div>
           <div>
-            <div class="problem-item-title">Banks don't understand freight.</div>
-            <div class="problem-item-desc">Traditional lenders can't read a bill of lading or verify a live shipment. Without logistics fluency, credit decisions are slow, conservative, and often wrong.</div>
+            <div class="problem-item-title">Banks that move too slowly</div>
+            <div class="problem-item-desc">Traditional trade finance requires extensive paperwork, manual review, and approval cycles that take days. By the time you hear back, the opportunity has passed.</div>
           </div>
         </div>
         <div class="problem-item">
           <div class="problem-icon red">🔍</div>
           <div>
-            <div class="problem-item-title">You're invisible to capital markets.</div>
-            <div class="problem-item-desc">Without standardised, verifiable shipment data, SME shippers have no way to convert their freight activity into bankable collateral.</div>
+            <div class="problem-item-title">No financing built for freight</div>
+            <div class="problem-item-desc">Most factoring products weren't designed around how freight actually moves. They don't understand BOLs, port status, or cargo-in-transit — so they price risk too high or decline entirely.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- B: The Investor's Problem -->
+    <!-- Solution Side -->
     <div class="problem-sub">
-      <span class="section-label" style="color:var(--amber);"><span class="section-line" style="background:var(--amber);"></span>The Problem — For Capital</span>
-      <h2 class="problem-sub-title">A $2.5 trillion gap that <strong>institutions can't access.</strong></h2>
+      <span class="section-label" style="color:var(--teal);"><span class="section-line" style="background:var(--teal);"></span>The Solution</span>
+      <h2 class="problem-sub-title">Rhofin makes financing <strong>as fast as your freight.</strong></h2>
       <div class="problem-items-grid">
-        <div class="problem-item amber">
-          <div class="problem-icon amber">💼</div>
+        <div class="problem-item">
+          <div class="problem-icon teal">⚡</div>
           <div>
-            <div class="problem-item-title">Asset granularity blocks entry.</div>
-            <div class="problem-item-desc">Logistics receivables are self-liquidating and short-duration (30–90 days), but the market is so fragmented that manual underwriting makes direct investment prohibitively expensive for large funds.</div>
+            <div class="problem-item-title">Submit. Verify. Get paid.</div>
+            <div class="problem-item-desc">Rhofin uses live shipment data to verify your invoice instantly — no manual document chase, no waiting for a bank relationship manager.</div>
           </div>
         </div>
-        <div class="problem-item amber">
-          <div class="problem-icon amber">🏦</div>
+        <div class="problem-item">
+          <div class="problem-icon teal">🔗</div>
           <div>
-            <div class="problem-item-title">No standard digital infrastructure.</div>
-            <div class="problem-item-desc">Without a common data layer to aggregate receivables into transparent pools, institutional capital stays on the sidelines — even as the SME trade finance gap widens.</div>
+            <div class="problem-item-title">Embedded in your logistics network</div>
+            <div class="problem-item-desc">If your freight moves through a Rhofin partner, you're already eligible. No new accounts, no new portals — financing is part of your existing workflow.</div>
           </div>
         </div>
-        <div class="problem-item amber">
-          <div class="problem-icon amber">📊</div>
+        <div class="problem-item">
+          <div class="problem-icon teal">🛡️</div>
           <div>
-            <div class="problem-item-title">Opacity creates haircuts.</div>
-            <div class="problem-item-desc">Without a verified link between shipment and invoice, capital markets can only see opaque debt, not bankable assets. That forces excessive discounting to cover risk they cannot see.</div>
+            <div class="problem-item-title">Built to compliance standards</div>
+            <div class="problem-item-desc">Every transaction is KYB-screened, audit-trailed, and documented — so you have a clean record and we can move fast on repeat transactions.</div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- C: Asset Class Callout -->
-    <div class="problem-asset-box">
-      <div class="problem-asset-header">Why Logistics Receivables — The Asset Class Case</div>
-      <div class="problem-asset-body">
-        <p>Institutional investors are drawn to logistics receivables for three structural reasons: low correlation with traditional asset classes, historically resilient credit performance (default rates for trade-related instruments typically remain below 0.3% even during global shocks), and self-liquidating characteristics that create short-duration, floating-rate exposure particularly well-suited to volatile rate environments.</p>
-        <p>The access problem is not a liquidity problem — it is an infrastructure problem. The market is defined by "asset granularity": the sheer volume of small individual invoices makes manual underwriting and direct investment prohibitively expensive for large funds. A lack of standardised digital infrastructure to aggregate these receivables into bankable, transparent pools has left a $2.5 trillion SME trade finance gap unaddressed — not because capital is absent, but because the plumbing does not exist.</p>
-        <p><strong>Rhofin is the plumbing.</strong></p>
-      </div>
-      <div class="problem-asset-sources">Sources: Hermes Investment 2025 · Aviva Investors 2025 · ADB 2022 · Fortune Business Insights 2026 · FCI 2025</div>
-    </div>
-
-    <!-- D: Capital Flow Panel -->
-    <div class="problem-flow-panel">
-      <div class="problem-flow-grid">
-        <div class="problem-flow-card problem">
-          <span class="problem-flow-card-icon">🔗</span>
-          <div class="problem-flow-card-label red">The Problem</div>
-          <div class="problem-flow-card-title">Frozen Capital</div>
-          <div class="problem-flow-card-body">Manual hand-offs between 3PLs, shippers, and banks create operational black holes. Without an integrated link between shipment data and financial settlement, capital markets see only opaque debt — not bankable assets. This fragmentation forces massive haircuts on invoices to cover risks that simply cannot be seen.</div>
-        </div>
-        <div class="problem-flow-card solution">
-          <span class="problem-flow-card-icon">⚡</span>
-          <div class="problem-flow-card-label teal">The Rhofin Solution</div>
-          <div class="problem-flow-card-title">End-to-End Workflow Control</div>
-          <div class="problem-flow-card-body">Rhofin eliminates the middleman by embedding financing directly into the 3PL's native workflow. By syncing real-time TMS data with the financial lifecycle, we automate lien perfection under UCC 2022 and the Digital Assets Act 2025. Operational data becomes institutional-grade collateral — neutralising dilution risk at the source and unlocking warehouse lines previously reserved for the largest carriers.</div>
-        </div>
-      </div>
-      <p class="problem-flow-disclaimer">SME counterparty risk is not eliminated — it is structurally mitigated through data verification, KYB screening, and UCC-secured interests.</p>
     </div>
 
   </div>
@@ -1183,17 +1191,102 @@ footer {
 
 <div class="divider"></div>
 
-<!-- ── TECHNOLOGY ───────────────────────────────────────────────── -->
+<!-- ── HOW IT WORKS ──────────────────────────────────────────────── -->
+<section id="how-it-works">
+  <div class="tech-inner">
+    <div class="tech-header reveal">
+      <div>
+        <span class="section-label"><span class="section-line"></span>How It Works</span>
+        <h2 class="section-title">Three steps to get your<br><strong>invoice financed.</strong></h2>
+      </div>
+    </div>
+
+    <div class="tech-flow reveal">
+      <div class="tech-node">
+        <div class="tech-node-num">01 / SUBMIT</div>
+        <span class="tech-node-icon">📋</span>
+        <div class="tech-node-title">Submit your shipment invoice</div>
+        <div class="tech-node-desc">Upload your invoice and shipment details through Rhofin or your logistics partner's platform.</div>
+      </div>
+      <div class="tech-arrow">
+        <svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tech-node" style="border-color:rgba(0,184,160,0.35); background:rgba(0,184,160,0.04);">
+        <div class="tech-node-num">02 / VERIFY</div>
+        <span class="tech-node-icon">⚡</span>
+        <div class="tech-node-title">Real-time verification</div>
+        <div class="tech-node-desc">Our platform cross-references your invoice against live shipment data. No manual review. No waiting for someone to read a PDF.</div>
+      </div>
+      <div class="tech-arrow">
+        <svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5h22M18 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tech-node">
+        <div class="tech-node-num">03 / GET PAID</div>
+        <span class="tech-node-icon">💰</span>
+        <div class="tech-node-title">Funds to your account</div>
+        <div class="tech-node-desc">Financing is approved and disbursed. We collect when your buyer pays — you keep moving.</div>
+      </div>
+    </div>
+
+    <div class="how-note reveal">
+      Powered by Rhofin's proprietary data platform — connecting real-time freight and financial signals to make faster, evidence-based decisions. No black box. No manual underwriting.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── THE PLATFORM ─────────────────────────────────────────────── -->
 <section id="technology">
   <div class="tech-inner">
     <div class="tech-header reveal">
       <div>
-        <span class="section-label"><span class="section-line"></span>Technology</span>
-        <h2 class="section-title">Built for institutional<br><strong>infrastructure.</strong></h2>
+        <span class="section-label"><span class="section-line"></span>The Platform</span>
+        <h2 class="section-title">Real-time data.<br><strong>Faster decisions for you.</strong></h2>
       </div>
-      <p class="section-intro" style="max-width:380px;">
-        Rhofin is API-first by design. Our middleware embeds directly into your 3PL's TMS, surfacing financing options at the moment of booking — without either side needing to change their existing systems.
-      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x:auto; margin-bottom:72px;">
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Traditional Factoring</th>
+            <th>With Rhofin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Verification method</td>
+            <td>Manual document review</td>
+            <td>Live shipment data</td>
+          </tr>
+          <tr>
+            <td>Decision time</td>
+            <td>2–5 business days</td>
+            <td>Same day</td>
+          </tr>
+          <tr>
+            <td>Repeat transactions</td>
+            <td>Full review each time</td>
+            <td>Pre-verified, faster</td>
+          </tr>
+          <tr>
+            <td>Cargo visibility</td>
+            <td>None</td>
+            <td>BOL, port &amp; delivery status</td>
+          </tr>
+          <tr>
+            <td>Onboarding</td>
+            <td>Weeks of paperwork</td>
+            <td>Embedded in your 3PL</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="tech-flow reveal">
@@ -1211,8 +1304,8 @@ footer {
       <div class="tech-node" style="border-color:rgba(0,184,160,0.35); background:rgba(0,184,160,0.04);">
         <div class="tech-node-num">02 / RHOFIN PLATFORM</div>
         <span class="tech-node-icon">⚙️</span>
-        <div class="tech-node-title">Rhofin Middleware</div>
-        <div class="tech-node-desc">KYB onboarding via Middesk, OFAC screening, invoice verification, UCC 2022 lien filing, and real-time collateral packaging — all through a single embedded API. No portals. No paperwork.</div>
+        <div class="tech-node-title">Rhofin Platform</div>
+        <div class="tech-node-desc">KYB onboarding, OFAC screening, invoice verification, and UCC 2022 lien filing — all through a single embedded API. No portals. No paperwork.</div>
       </div>
       <div class="tech-arrow">
         <svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1220,14 +1313,83 @@ footer {
         </svg>
       </div>
       <div class="tech-node">
-        <div class="tech-node-num">03 / CAPITAL SETTLEMENT</div>
-        <span class="tech-node-icon">🏦</span>
-        <div class="tech-node-title">Capital Settlement</div>
-        <div class="tech-node-desc">Verified receivables flow to institutional warehouse facilities. Shippers receive same-day ACH advance. 3PLs receive full invoice value on due date. Investors see real-time portfolio data.</div>
+        <div class="tech-node-num">03 / YOU GET PAID</div>
+        <span class="tech-node-icon">💰</span>
+        <div class="tech-node-title">You get paid</div>
+        <div class="tech-node-desc">Financing disbursed to your account. Rhofin manages collection on your behalf.</div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ── PARTNERS ──────────────────────────────────────────────────── -->
+<section id="partners">
+  <div class="partners-inner">
+
+    <div class="reveal">
+      <span class="section-label"><span class="section-line"></span>Our Partners</span>
+      <h2 class="section-title">Embedded in the networks<br><strong>shippers already use.</strong></h2>
+      <p class="partners-intro">Rhofin partners with leading 3PLs, freight forwarders, and NVOCCs to embed invoice factoring directly into their platforms. If your logistics provider is a Rhofin partner, you're already eligible — no separate application required.</p>
+    </div>
+
+    <!-- Logo grid -->
+    <div class="partner-logo-grid reveal">
+      <div class="partner-logo-slot">
+        <img src="assets/images/allcargo_logistics_logo.jpg" alt="Allcargo Global" class="partner-logo-img">
+        <span class="partner-logo-status"><span class="status-dot-live"></span>Live</span>
+      </div>
+      <div class="partner-logo-slot">
+        <div class="partner-logo-placeholder">Partner coming soon</div>
+        <span class="partner-logo-status"><span class="status-dot-soon"></span>Coming soon</span>
+      </div>
+      <div class="partner-logo-slot">
+        <div class="partner-logo-placeholder">Partner coming soon</div>
+        <span class="partner-logo-status"><span class="status-dot-soon"></span>Coming soon</span>
+      </div>
+    </div>
+
+    <!-- Partner spotlight -->
+    <div class="partner-spotlight reveal">
+      <div class="partner-spotlight-label">Partner Spotlight</div>
+      <div class="partner-spotlight-body">
+        <div>
+          <img src="assets/images/allcargo_logistics_logo.jpg" alt="Allcargo Global" class="partner-spotlight-left-logo">
+          <div class="partner-spotlight-tag">Global NVOCC · FCL &amp; LCL Freight</div>
+          <div class="partner-spotlight-text">
+            <p>Allcargo Global is one of the world's largest non-vessel operating common carriers, moving FCL and LCL cargo across three continents.</p>
+            <p>Rhofin is embedded directly into Allcargo's freight network — enabling shippers using Allcargo's services to access same-day invoice financing on active shipments, with decisions powered by live cargo data.</p>
+          </div>
+        </div>
+        <div class="partner-stats">
+          <div class="partner-stat">
+            <div class="partner-stat-num">FCL + LCL</div>
+            <div class="partner-stat-label">Cargo types financed</div>
+          </div>
+          <div class="partner-stat">
+            <div class="partner-stat-num">Same day</div>
+            <div class="partner-stat-label">Financing decisions</div>
+          </div>
+          <div class="partner-stat">
+            <div class="partner-stat-num">Q1 2026</div>
+            <div class="partner-stat-label">Partnership live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3PL outreach strip -->
+    <div class="partner-outreach reveal">
+      <div class="partner-outreach-text">
+        <h4>Are you a logistics provider?</h4>
+        <p>Embed invoice financing into your network and offer shippers a differentiated service.</p>
+      </div>
+      <a href="#" class="btn-primary" onclick="openModalAsPartner(); return false;">Become a Partner →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
 
 <!-- ── PERSONA VALUE PROPS ───────────────────────────────────────── -->
 <section id="personas">
@@ -1269,9 +1431,9 @@ footer {
       <div class="persona-card investor" id="investors">
         <span class="persona-icon">🏦</span>
         <div class="persona-audience">Institutional Investors</div>
-        <div class="persona-headline">Short-duration receivables. Verified at source.</div>
+        <div class="persona-headline">A new asset class. Backed by real cargo.</div>
         <p class="persona-body">
-          Logistics receivables are self-liquidating (30–90 days), low-correlation with public markets, and historically exhibit sub-0.3% default rates. Rhofin provides the infrastructure layer that was previously missing: verified shipment data, automated lien perfection, and real-time portfolio visibility.
+          Freight invoices are short-duration (30–90 days), backed by verified shipment data, and historically low-default. Rhofin provides the data infrastructure to make this asset class accessible at scale — with real-time cargo visibility and automated compliance trails.
         </p>
         <a href="#" class="persona-cta" onclick="openModal(); return false;">
           Request an investor brief →
@@ -1309,7 +1471,7 @@ footer {
 </div>
 
 <!-- ── LEADERSHIP ───────────────────────────────────────────────── -->
-<section id="leadership">
+<section id="team">
   <div class="leadership-inner">
     <div class="leadership-header reveal">
       <span class="section-label"><span class="section-line"></span>Leadership &amp; Board</span>
@@ -1403,7 +1565,7 @@ footer {
           <div class="people-avatar">HB</div>
           <div class="people-name">Head of Business Development</div>
           <div class="people-role">Rhofin</div>
-          <p class="people-bio">Drives 3PL and shipper partnerships, manages institutional capital relationships, and owns the go-to-market pipeline from pilot to live programme.</p>
+          <p class="people-bio">Drives 3PL and shipper partnerships, and owns the go-to-market pipeline from pilot to live programme.</p>
           <p class="people-open">Position open — see Careers</p>
         </div>
 
@@ -1411,10 +1573,99 @@ footer {
           <div class="people-avatar">TF</div>
           <div class="people-name">Trade Finance Analyst</div>
           <div class="people-role">Rhofin</div>
-          <p class="people-bio">Supports credit underwriting, portfolio monitoring, and investor reporting. Works directly with the founding team on structuring receivables for institutional warehouse facilities.</p>
+          <p class="people-bio">Supports invoice review, transaction monitoring, and reporting. Works directly with the founding team on shipper onboarding and financing operations.</p>
           <p class="people-open">Position open — see Careers</p>
         </div>
 
+      </div>
+    </div>
+
+    <!-- ── JOIN THE TEAM ─────────────────────────────────────────── -->
+    <div class="team-careers reveal">
+      <span class="section-label"><span class="section-line"></span>Join the Team</span>
+      <div class="careers-split">
+        <div class="reveal">
+          <h2 class="section-title">Join the<br><strong>mission.</strong></h2>
+          <p class="section-intro">We are building a small, exceptional team. If you are world-class at what you do and want to rebuild the infrastructure of global trade — we want to hear from you.</p>
+
+          <div class="careers-values">
+            <div class="careers-value">
+              <div class="careers-value-icon">🧠</div>
+              <div>
+                <div class="careers-value-title">Practitioner mindset</div>
+                <div class="careers-value-desc">We hire people who have done the work, not just studied it. Depth over breadth. Execution over theory.</div>
+              </div>
+            </div>
+            <div class="careers-value">
+              <div class="careers-value-icon">⚡</div>
+              <div>
+                <div class="careers-value-title">Infrastructure thinking</div>
+                <div class="careers-value-desc">We build systems that need to be correct, auditable, and reliable at institutional grade. We care about this deeply.</div>
+              </div>
+            </div>
+            <div class="careers-value">
+              <div class="careers-value-icon">🌍</div>
+              <div>
+                <div class="careers-value-title">Outsized mission</div>
+                <div class="careers-value-desc">The $15 trillion trade finance gap is a real problem that affects real supply chains. We take the responsibility of solving it seriously.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:32px; padding:16px 20px; background:rgba(0,184,160,0.05); border:1px solid rgba(0,184,160,0.15); border-radius:3px;">
+            <div style="font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;">TECH STACK</div>
+            <div style="font-size:13px; color:var(--slate); line-height:1.7;">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · Anthropic Claude API</div>
+          </div>
+        </div>
+
+        <div class="careers-right reveal">
+          <div style="margin-bottom:32px;">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;">Open Roles</div>
+            <div class="careers-roles">
+              <a href="mailto:careers@rhofin.com?subject=Application — Full Stack Engineer" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Full Stack Engineer</div>
+                  <div class="careers-role-meta">Engineering · Remote-first · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Application — Trade Finance Analyst" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Trade Finance Analyst</div>
+                  <div class="careers-role-meta">Finance · Remote-first · Mid–Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Application — Compliance Officer" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Compliance &amp; AML Officer</div>
+                  <div class="careers-role-meta">Compliance · US · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+              <a href="mailto:careers@rhofin.com?subject=Application — Business Development" class="careers-role">
+                <div class="careers-role-info">
+                  <div class="careers-role-title">Head of Business Development</div>
+                  <div class="careers-role-meta">Commercial · Remote-first · Senior</div>
+                </div>
+                <span class="careers-role-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="careers-eoi">
+            <h3>Don't see your role?</h3>
+            <p>We are building from a blank sheet. If you are exceptional at what you do and believe in this mission, send us a note. We read every message.</p>
+            <div class="careers-form">
+              <input type="text" class="careers-input" placeholder="Your name">
+              <input type="email" class="careers-input" placeholder="Email address">
+              <input type="text" class="careers-input" placeholder="What you do (in one sentence)">
+              <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleEOI(event)">
+                Send Expression of Interest →
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1437,7 +1688,7 @@ footer {
         <div class="timeline-dot"></div>
         <div class="timeline-date">Q4 2025</div>
         <div class="timeline-title">Rhofin Inc. incorporated in Delaware</div>
-        <p class="timeline-desc">Rhofin Capital Inc. established as a Delaware Corporation with registered offices at 221 W 9th St #180 Wilmington, DE 19801. Company structure designed to support institutional lender relationships and future SPV arrangements.</p>
+        <p class="timeline-desc">Rhofin Capital Inc. established as a Delaware Corporation with registered offices at 221 W 9th St #180 Wilmington, DE 19801.</p>
         <span class="timeline-badge done">Complete</span>
       </div>
 
@@ -1461,7 +1712,7 @@ footer {
         <div class="timeline-dot"></div>
         <div class="timeline-date">Q1 2026</div>
         <div class="timeline-title">Platform MVP live — Allcargo pilot in preparation</div>
-        <p class="timeline-desc">Core Rhofin middleware deployed. KYB via Middesk, OFAC screening, invoice verification, and UCC lien filing operational. Allcargo shipper pilot programme in active onboarding preparation.</p>
+        <p class="timeline-desc">Core Rhofin platform deployed. KYB, OFAC screening, invoice verification, and UCC lien filing operational. Allcargo shipper pilot programme in active onboarding preparation.</p>
         <span class="timeline-badge done">In Progress</span>
       </div>
 
@@ -1469,15 +1720,15 @@ footer {
         <div class="timeline-dot upcoming"></div>
         <div class="timeline-date">Q2 2026</div>
         <div class="timeline-title">First live transactions — US market</div>
-        <p class="timeline-desc">Target date for execution of first real invoice financing transactions across two supplier programmes. Transaction data and KYB/TBML record will form the basis of the fronting bank programme application.</p>
+        <p class="timeline-desc">Target date for first live invoice financing transactions. Shippers on the Allcargo network access same-day financing directly from their booking workflow.</p>
         <span class="timeline-badge upcoming">Upcoming</span>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot upcoming"></div>
         <div class="timeline-date">H2 2026</div>
-        <div class="timeline-title">Fronting bank programme &amp; warehouse facility</div>
-        <p class="timeline-desc">Post pilot data, approach fronting bank partners for a warehouse facility. The platform's immaculate KYB audit trail and TBML monitoring record positions Rhofin to accelerate this conversation with evidence rather than projections.</p>
+        <div class="timeline-title">Scale programme &amp; additional 3PL partners</div>
+        <p class="timeline-desc">Expand to additional 3PL networks and increase shipper capacity. Deepen the partner programme with integration improvements based on live transaction data.</p>
         <span class="timeline-badge upcoming">Planned</span>
       </div>
     </div>
@@ -1499,8 +1750,8 @@ footer {
       <div class="casestudy-narrative">
         <p>Allcargo Group — one of the world's largest non-vessel operating common carriers (NVOCCs) — became Rhofin's first embedded financing partner, enabling shippers on their platform to access invoice financing at the point of booking.</p>
         <p>No new bank relationships. No separate portal. Financing embedded where freight already moves.</p>
-        <p>The integration connects Allcargo's TMS directly to Rhofin's middleware layer. When a load is assigned and an invoice is raised, Rhofin activates — running KYB screening via Middesk, OFAC verification, and UCC 2022 lien filing in the background. The shipper sees a single financing option at the moment it's relevant.</p>
-        <p>Allcargo's platform gains a value-added service with no balance sheet exposure. Shippers gain same-day ACH advances. The institutional warehouse facility receives real-time verified collateral.</p>
+        <p>The integration connects Allcargo's TMS directly to Rhofin's platform. When a load is assigned and an invoice is raised, Rhofin activates — running KYB, OFAC verification, and UCC 2022 lien filing in the background. The shipper sees a single financing option at the moment it's relevant.</p>
+        <p>Allcargo's platform gains a value-added service with no balance sheet exposure. Shippers get same-day access to funds against their outstanding invoices — without changing how they book freight.</p>
       </div>
       <div class="casestudy-metrics">
         <div class="casestudy-metric">
@@ -1523,7 +1774,7 @@ footer {
     </div>
   </div>
 
-  <div class="partner-cta reveal" id="partners">
+  <div class="partner-cta reveal">
     <div class="partner-cta-inner">
       <h2 class="partner-cta-headline">Is your 3PL platform ready to<br><strong>offer financing?</strong></h2>
       <p class="partner-cta-sub">Rhofin embeds in weeks, not months. Your shippers get financing. Your platform gets a value-added service — with no balance sheet exposure.</p>
@@ -1540,123 +1791,29 @@ footer {
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- ── CAREERS ──────────────────────────────────────────────────── -->
-<section id="careers">
-  <div class="careers-inner">
-    <div class="careers-split">
-      <div class="reveal">
-        <span class="section-label"><span class="section-line"></span>Careers</span>
-        <h2 class="section-title">Join the<br><strong>mission.</strong></h2>
-        <p class="section-intro">We are building a small, exceptional team. If you are world-class at what you do and want to rebuild the infrastructure of global trade — we want to hear from you.</p>
-
-        <div class="careers-values">
-          <div class="careers-value">
-            <div class="careers-value-icon">🧠</div>
-            <div>
-              <div class="careers-value-title">Practitioner mindset</div>
-              <div class="careers-value-desc">We hire people who have done the work, not just studied it. Depth over breadth. Execution over theory.</div>
-            </div>
-          </div>
-          <div class="careers-value">
-            <div class="careers-value-icon">⚡</div>
-            <div>
-              <div class="careers-value-title">Infrastructure thinking</div>
-              <div class="careers-value-desc">We build systems that need to be correct, auditable, and reliable at institutional grade. We care about this deeply.</div>
-            </div>
-          </div>
-          <div class="careers-value">
-            <div class="careers-value-icon">🌍</div>
-            <div>
-              <div class="careers-value-title">Outsized mission</div>
-              <div class="careers-value-desc">The $15 trillion trade finance gap is a real problem that affects real supply chains. We take the responsibility of solving it seriously.</div>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:32px; padding:16px 20px; background:rgba(0,184,160,0.05); border:1px solid rgba(0,184,160,0.15); border-radius:3px;">
-          <div style="font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;">TECH STACK</div>
-          <div style="font-size:13px; color:var(--slate); line-height:1.7;">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · Anthropic Claude API</div>
-        </div>
-      </div>
-
-      <div class="careers-right reveal">
-        <div style="margin-bottom:32px;">
-          <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;">Open Roles</div>
-          <div class="careers-roles">
-            <a href="mailto:careers@rhofin.com?subject=Application — Full Stack Engineer" class="careers-role">
-              <div class="careers-role-info">
-                <div class="careers-role-title">Full Stack Engineer</div>
-                <div class="careers-role-meta">Engineering · Remote-first · Senior</div>
-              </div>
-              <span class="careers-role-arrow">→</span>
-            </a>
-            <a href="mailto:careers@rhofin.com?subject=Application — Trade Finance Analyst" class="careers-role">
-              <div class="careers-role-info">
-                <div class="careers-role-title">Trade Finance Analyst</div>
-                <div class="careers-role-meta">Finance · Remote-first · Mid–Senior</div>
-              </div>
-              <span class="careers-role-arrow">→</span>
-            </a>
-            <a href="mailto:careers@rhofin.com?subject=Application — Compliance Officer" class="careers-role">
-              <div class="careers-role-info">
-                <div class="careers-role-title">Compliance &amp; AML Officer</div>
-                <div class="careers-role-meta">Compliance · US · Senior</div>
-              </div>
-              <span class="careers-role-arrow">→</span>
-            </a>
-            <a href="mailto:careers@rhofin.com?subject=Application — Business Development" class="careers-role">
-              <div class="careers-role-info">
-                <div class="careers-role-title">Head of Business Development</div>
-                <div class="careers-role-meta">Commercial · Remote-first · Senior</div>
-              </div>
-              <span class="careers-role-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="careers-eoi">
-          <h3>Don't see your role?</h3>
-          <p>We are building from a blank sheet. If you are exceptional at what you do and believe in this mission, send us a note. We read every message.</p>
-          <div class="careers-form">
-            <input type="text" class="careers-input" placeholder="Your name">
-            <input type="email" class="careers-input" placeholder="Email address">
-            <input type="text" class="careers-input" placeholder="What you do (in one sentence)">
-            <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleEOI(event)">
-              Send Expression of Interest →
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── FOOTER ───────────────────────────────────────────────────── -->
 <footer>
   <div class="footer-inner">
     <div>
       <span class="footer-brand-logo">Rhofin</span>
       <p class="footer-brand-desc">
-        Rhofin embeds invoice financing into 3PL booking workflows — turning verified shipment data into institutional-grade collateral for SME shippers.
+        Invoice factoring for shippers, embedded in the logistics networks you already use.
       </p>
     </div>
     <div class="footer-col">
       <h4>Platform</h4>
       <ul>
-        <li><a href="#technology">How It Works</a></li>
-        <li><a href="#personas">For Shippers</a></li>
-        <li><a href="#partners">For 3PL Partners</a></li>
-        <li><a href="#" onclick="openShipperModal(); return false;">Check Eligibility</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#partners">Our Partners</a></li>
+        <li><a href="#" id="footer-access-btn" onclick="openModal(); return false;">Apply for Access</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>Company</h4>
       <ul>
-        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#team">Leadership</a></li>
         <li><a href="#milestones">Milestones</a></li>
-        <li><a href="#careers">Careers</a></li>
+        <li><a href="#team">Careers</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1692,25 +1849,25 @@ footer {
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">×</button>
-    <h3>Request a Briefing</h3>
-    <p>We brief a limited number of institutional partners and potential lenders. Tell us about your organisation and we'll be in touch within 48 hours.</p>
+    <h3>Apply for Early Access</h3>
+    <p>We're currently onboarding a select group of founding customers. Apply below — we'll be in touch within 48 hours and you'll be first in the queue when we launch.</p>
     <div class="modal-form" id="modal-form">
       <input type="text" placeholder="Full name" id="m-name">
       <input type="text" placeholder="Organisation" id="m-org">
       <input type="email" placeholder="Business email" id="m-email">
       <select id="m-type">
         <option value="" disabled selected>I am a...</option>
-        <option>Institutional lender / bank</option>
-        <option>Trade finance fund</option>
-        <option>Logistics company</option>
-        <option>Potential supplier</option>
+        <option>Shipper / Importer</option>
+        <option>Shipper / Exporter</option>
+        <option>Freight Forwarder</option>
+        <option>3PL / Logistics Provider</option>
         <option>Investor</option>
-        <option>Press / media</option>
+        <option>Press / Media</option>
         <option>Other</option>
       </select>
       <textarea class="careers-input" rows="3" placeholder="Brief note on what you'd like to discuss" style="resize:none; font-family:var(--font-body);"></textarea>
       <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleModalSubmit()">
-        Submit Request →
+        Apply for Early Access →
       </button>
     </div>
     <div id="modal-success" style="display:none; text-align:center; padding:20px 0;">
@@ -1861,13 +2018,13 @@ function switchLeadershipTab(tabName) {
   );
 }
 
-// Open modal pre-selecting "Logistics company" for 3PL partner CTA
+// Open modal pre-selecting "3PL / Logistics Provider" for partner CTA
 function openModalAsPartner() {
   openModal();
   const sel = document.getElementById('m-type');
   if (sel) {
     for (let i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].text === 'Logistics company') { sel.selectedIndex = i; break; }
+      if (sel.options[i].text === '3PL / Logistics Provider') { sel.selectedIndex = i; break; }
     }
   }
 }

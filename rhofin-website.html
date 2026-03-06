@@ -625,6 +625,43 @@ footer {
 .modal-form select:focus { outline:none; }
 .modal-form select option { background:var(--navy2); color:var(--white); }
 
+/* ── Launch banner ────────────────────────────────────────────── */
+.launch-banner {
+  background: linear-gradient(90deg, rgba(0,184,160,0.08), rgba(0,184,160,0.04));
+  border-top: 1px solid rgba(0,184,160,0.25);
+  border-bottom: 1px solid rgba(0,184,160,0.25);
+  padding: 20px 48px;
+}
+.launch-banner-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; flex-wrap: wrap;
+}
+.launch-banner-left {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.launch-badge {
+  flex-shrink: 0;
+  background: rgba(0,184,160,0.12);
+  border: 1px solid rgba(0,184,160,0.4);
+  color: var(--teal);
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 2px;
+  white-space: nowrap;
+}
+.launch-banner-text {
+  font-size: 14px; color: var(--light); line-height: 1.6; max-width: 580px;
+}
+.launch-banner-cta {
+  flex-shrink: 0; white-space: nowrap;
+  padding: 12px 28px; font-size: 13px;
+}
+@media (max-width: 900px) {
+  .launch-banner { padding: 20px 24px; }
+  .launch-banner-inner { flex-direction: column; align-items: flex-start; }
+}
+
 /* ── Ticker ───────────────────────────────────────────────────── */
 .ticker-wrap {
   overflow:hidden; background:rgba(0,184,160,0.05);
@@ -698,6 +735,7 @@ footer {
   .traction-divider { display:none; }
   .footer-inner { grid-template-columns:1fr 1fr; gap:40px; }
   .divider { margin:0 24px; }
+  #onboarding .reveal > div { grid-template-columns: 1fr; }
 }
 @media (max-width:768px) {
   nav { padding:0 20px; }
@@ -722,6 +760,7 @@ footer {
     <li><a href="#leadership">Leadership</a></li>
     <li><a href="#milestones">Milestones</a></li>
     <li><a href="#careers">Careers</a></li>
+    <li><a href="#onboarding" class="nav-cta" style="border-color:var(--amber); color:var(--amber);">Apply Now</a></li>
     <li><a href="#" class="nav-cta" onclick="openModal(); return false;">Get in Touch</a></li>
   </ul>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
@@ -759,21 +798,21 @@ footer {
   </div>
 
   <div class="hero-content">
-    <div class="hero-tag">Pre-Launch · Delaware Inc.</div>
+    <div class="hero-tag">Launching 2026 · Now Onboarding · Delaware Inc.</div>
     <h1 class="hero-h1">
       The infrastructure layer<br>
       for <em>trade finance.</em>
     </h1>
     <p class="hero-sub">
-      Rhofin connects logistics platforms with institutional lenders through real-time shipment data APIs — enabling faster, more accurate credit decisions and unlocking capital across global supply chains.
+      Rhofin is building the data infrastructure layer between logistics platforms and institutional lenders — enabling faster, evidence-based trade finance decisions. We are onboarding a select group of suppliers now ahead of our launch later this year.
     </p>
     <div class="hero-actions">
-      <a href="#" class="btn-primary" onclick="openModal(); return false;">
-        Request a Briefing
+      <a href="#onboarding" class="btn-primary">
+        Apply for Early Access →
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <a href="#technology" class="btn-secondary">
-        See how it works
+        See how it works →
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -784,6 +823,23 @@ footer {
     Scroll
   </div>
 </section>
+
+<!-- ── LAUNCH BANNER ────────────────────────────────────────────── -->
+<div class="launch-banner">
+  <div class="launch-banner-inner">
+    <div class="launch-banner-left">
+      <span class="launch-badge">Now Onboarding</span>
+      <p class="launch-banner-text">
+        Rhofin is launching later this year and is currently onboarding a
+        select group of suppliers ahead of our first transactions.
+        Register now to secure your place at the front of the queue.
+      </p>
+    </div>
+    <a href="#onboarding" class="btn-primary launch-banner-cta">
+      Apply for Early Access →
+    </a>
+  </div>
+</div>
 
 <!-- ── TICKER ───────────────────────────────────────────────────── -->
 <div class="ticker-wrap">
@@ -969,7 +1025,7 @@ footer {
     </div>
     <div class="traction-divider"></div>
     <div class="traction-item">
-      <div class="traction-num">3</div>
+      <div class="traction-num">2</div>
       <div class="traction-label">Pilot supplier programmes in preparation</div>
     </div>
     <div class="traction-divider"></div>
@@ -1040,18 +1096,6 @@ footer {
         </div>
       </div>
     </div>
-
-    <div class="reveal" style="margin-top:40px; padding:28px 32px; border:1px solid rgba(0,184,160,0.12); border-radius:4px; background:rgba(0,184,160,0.03); display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-      <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; flex-shrink:0;">Institutional backing from</div>
-      <div style="display:flex; gap:32px; flex-wrap:wrap; align-items:center;">
-        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Goldman Sachs</span>
-        <span style="color:var(--line);">·</span>
-        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Amazon</span>
-        <span style="color:var(--line);">·</span>
-        <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Allcargo</span>
-      </div>
-      <div style="margin-left:auto; font-size:14px; color:var(--slate); font-style:italic;">Board-level network spanning three continents</div>
-    </div>
   </div>
 </section>
 
@@ -1061,8 +1105,8 @@ footer {
 <section id="milestones">
   <div class="milestones-inner">
     <div class="milestones-header reveal">
-      <span class="section-label"><span class="section-line"></span>Press &amp; Milestones</span>
-      <h2 class="section-title">Building in<br><strong>plain sight.</strong></h2>
+      <span class="section-label"><span class="section-line"></span>Milestones</span>
+      <h2 class="section-title">Progress<br><strong>to date.</strong></h2>
       <p class="section-intro">Key milestones in the development of the Rhofin platform and company.</p>
     </div>
 
@@ -1071,7 +1115,7 @@ footer {
         <div class="timeline-dot"></div>
         <div class="timeline-date">Q4 2025</div>
         <div class="timeline-title">Rhofin Inc. incorporated in Delaware</div>
-        <p class="timeline-desc">Rhofin Capital Inc. established as a Delaware Corporation with registered offices at 221 W 9th St #180 Wilmington, DE 19801. Company structure designed to support institutional lender relationships and future SPV arrangements.</p>
+        <p class="timeline-desc">Rhofin Inc. established as a Delaware Corporation with registered offices at 221 W 9th St #180 Wilmington, DE 19801. Company structure designed to support institutional lender relationships and future SPV arrangements.</p>
         <span class="timeline-badge done">Complete</span>
       </div>
 
@@ -1087,8 +1131,8 @@ footer {
         <div class="timeline-dot"></div>
         <div class="timeline-date">Q1 2026</div>
         <div class="timeline-title">Platform MVP in development — dual supplier pilot programmes</div>
-        <p class="timeline-desc">Core platform built and deployed. Two supplier pilot programmes in active preparation, targeting US domestic receivables with investment-grade debtors. KYB, TBML, and D/P infrastructure operational.</p>
-        <span class="timeline-badge done">In Progress</span>
+        <p class="timeline-desc">Core API infrastructure and compliance framework in active development. Two supplier pilot programmes in preparation, targeting US domestic receivables with investment-grade debtors. KYB, TBML, and D/P infrastructure being built and tested.</p>
+        <span class="timeline-badge upcoming">In Progress</span>
       </div>
 
       <div class="timeline-item">
@@ -1204,6 +1248,89 @@ footer {
   </div>
 </section>
 
+<!-- ── ONBOARDING ────────────────────────────────────────────────── -->
+<section id="onboarding" style="background: var(--navy2); border-top: 1px solid var(--line);">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="reveal">
+      <span class="section-label"><span class="section-line"></span>Supplier Onboarding</span>
+      <h2 class="section-title">Launching later this year.<br><strong>Applications open now.</strong></h2>
+      <p class="section-intro" style="margin-bottom:48px;">
+        We are building a small, carefully selected group of suppliers ahead of our
+        first transactions. Early applicants receive priority access, dedicated
+        onboarding support, and the ability to shape how the platform works for
+        businesses like theirs.
+      </p>
+    </div>
+
+    <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;">
+
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:24px;">Who we are looking for</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="problem-item">
+            <div class="problem-icon teal">🏭</div>
+            <div>
+              <div class="problem-item-title">US-based suppliers &amp; exporters</div>
+              <div class="problem-item-desc">Businesses with recurring, documented receivables from creditworthy counterparties — particularly those with investment-grade buyers.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon teal">📦</div>
+            <div>
+              <div class="problem-item-title">Logistics-intensive businesses</div>
+              <div class="problem-item-desc">Companies whose trade flows generate shipment documentation — bills of lading, freight records, delivery confirmations — that can support evidence-based financing.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon teal">⏳</div>
+            <div>
+              <div class="problem-item-title">Businesses tired of waiting</div>
+              <div class="problem-item-desc">If your working capital is locked in receivables while you wait days for lender decisions, Rhofin's infrastructure is being built specifically for you.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px; padding:16px 20px; border:1px solid rgba(212,168,75,0.2); border-left: 3px solid rgba(212,168,75,0.5); border-radius:3px; background:rgba(212,168,75,0.04);">
+          <div style="font-size:12px; color:var(--amber); font-family:var(--font-mono); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px;">Important Notice</div>
+          <div style="font-size:12px; color:var(--slate); line-height:1.7;">
+            Rhofin Inc. is a technology infrastructure provider and is not a lender,
+            factor, or financial institution. Registering interest does not constitute
+            a credit application. All financing facilitated through the Rhofin platform
+            will be provided exclusively by licensed and regulated financial institutions.
+            This registration is for onboarding and product access purposes only.
+          </div>
+        </div>
+      </div>
+
+      <div class="careers-eoi">
+        <h3>Reserve your place</h3>
+        <p>We are accepting a limited number of early supplier registrations ahead of our launch. Tell us about your business and we will be in touch to discuss next steps.</p>
+        <div class="careers-form" id="onboarding-form">
+          <input type="text" class="careers-input" placeholder="Company name" id="ob-company">
+          <input type="text" class="careers-input" placeholder="Your name &amp; title" id="ob-name">
+          <input type="email" class="careers-input" placeholder="Business email" id="ob-email">
+          <input type="text" class="careers-input" placeholder="Approximate annual receivables (USD)" id="ob-volume">
+          <select class="careers-input" id="ob-type" style="appearance:none; -webkit-appearance:none; cursor:pointer;">
+            <option value="" disabled selected>Primary trade type</option>
+            <option>Domestic US receivables</option>
+            <option>Cross-border / export receivables</option>
+            <option>Both domestic and cross-border</option>
+            <option>Other</option>
+          </select>
+          <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleOnboarding(event)">
+            Apply for Early Access →
+          </button>
+        </div>
+        <div id="onboarding-success" style="display:none; text-align:center; padding:20px 0;">
+          <div style="font-size:40px; margin-bottom:16px;">✓</div>
+          <div style="font-family:var(--font-display); font-size:24px; font-weight:600; margin-bottom:8px;">Application received.</div>
+          <div style="color:var(--slate); font-size:14px; line-height:1.7;">We'll review your details and be in touch within 3 business days to discuss next steps.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ───────────────────────────────────────────────────── -->
 <footer>
   <div class="footer-inner">
@@ -1254,7 +1381,7 @@ footer {
   </div>
 
   <div class="footer-disclaimer">
-    Rhofin Inc. is a software technology provider in development stage. We are not a bank, licensed lender, or money transmitter. Rhofin provides data connectivity infrastructure only and does not process payments, hold customer funds, or facilitate money movement. The platform is currently pre-revenue with no active financial transactions or fund custody. All future financial services enabled by our software infrastructure will be performed exclusively by licensed and regulated financial institutions.
+    Rhofin Inc. is a software technology provider currently in development and pre-revenue. We are not a bank, licensed lender, factor, or money transmitter, and we do not purchase receivables. Rhofin provides data connectivity infrastructure only and does not process payments, hold customer funds, or facilitate money movement. Registration of interest through this website does not constitute a credit application, loan solicitation, or offer of financial services. All financing enabled through the Rhofin platform will be provided exclusively by licensed and regulated financial institutions. Rhofin Inc. · 221 W 9th St #180 · Wilmington, DE 19801.
   </div>
 </footer>
 
@@ -1385,6 +1512,41 @@ async function handleEOI(e) {
     err.style.display = 'block';
     btn.disabled = false;
     btn.textContent = 'Send Expression of Interest →';
+  }
+}
+
+async function handleOnboarding(e) {
+  const btn = e.target;
+  const company = document.getElementById('ob-company').value.trim();
+  const name    = document.getElementById('ob-name').value.trim();
+  const email   = document.getElementById('ob-email').value.trim();
+  const volume  = document.getElementById('ob-volume').value.trim();
+  const type    = document.getElementById('ob-type').value;
+
+  if (!company || !name || !email) {
+    alert('Please complete company name, your name, and email address.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_ONBOARDING_FORM_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ company, name, email, volume, type, _subject: 'Rhofin Early Access Application' })
+    });
+    if (res.ok) {
+      document.getElementById('onboarding-form').style.display = 'none';
+      document.getElementById('onboarding-success').style.display = 'block';
+    } else {
+      throw new Error();
+    }
+  } catch {
+    btn.disabled = false;
+    btn.textContent = 'Apply for Early Access →';
+    alert('Submission failed. Please email us directly at hello@rhofin.com');
   }
 }
 

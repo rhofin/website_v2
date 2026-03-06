@@ -34,7 +34,7 @@ body {
   background: var(--navy);
   color: var(--white);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -101,8 +101,8 @@ nav.scrolled {
 /* ── Hero ─────────────────────────────────────────────────────── */
 #hero {
   position:relative; min-height:100vh;
-  display:flex; flex-direction:column; justify-content:flex-end;
-  padding: 0 48px 96px;
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 120px 48px 80px;
   overflow:hidden;
 }
 .hero-bg {
@@ -175,9 +175,9 @@ h1.hero-h1 strong { font-weight:600; }
   background: rgba(255,255,255,0.05);
 }
 .hero-scroll {
-  position:absolute; bottom:32px; right:48px; z-index:2;
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%); z-index:2;
   display:flex; flex-direction:column; align-items:center; gap:8px;
-  color: var(--slate); font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+  color: var(--slate); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
   opacity:0; animation: fadeIn 1s 1.2s forwards;
 }
 .hero-scroll-line {
@@ -205,7 +205,7 @@ h1.hero-h1 strong { font-weight:600; }
   color: var(--teal); line-height:1;
 }
 .hero-stat-label {
-  font-size:10px; color:var(--slate); letter-spacing:0.1em;
+  font-size:11px; color:var(--slate); letter-spacing:0.1em;
   text-transform:uppercase; margin-top:4px;
 }
 
@@ -272,7 +272,7 @@ h2.section-title strong { font-weight:600; }
 .problem-icon.red  { background:rgba(220,50,50,0.1);   border:1px solid rgba(220,50,50,0.2); }
 .problem-icon.teal { background:rgba(0,184,160,0.1);   border:1px solid rgba(0,184,160,0.2); }
 .problem-item-title { font-weight:600; font-size:14px; margin-bottom:4px; }
-.problem-item-desc  { font-size:13px; color:var(--slate); line-height:1.6; }
+.problem-item-desc  { font-size:14px; color:var(--slate); line-height:1.6; }
 
 /* ── Technology ───────────────────────────────────────────────── */
 #technology { background: var(--navy2); }
@@ -298,10 +298,10 @@ h2.section-title strong { font-weight:600; }
 }
 .tech-node-icon { font-size:28px; margin-bottom:16px; display:block; }
 .tech-node-title {
-  font-family:var(--font-display); font-size:22px; font-weight:600;
+  font-family:var(--font-body); font-size:22px; font-weight:600;
   margin-bottom:10px; color:var(--white);
 }
-.tech-node-desc { font-size:13px; color:var(--slate); line-height:1.65; }
+.tech-node-desc { font-size:14px; color:var(--slate); line-height:1.65; }
 .tech-arrow {
   display:flex; align-items:center; justify-content:center;
   color:var(--teal);
@@ -330,8 +330,8 @@ h2.section-title strong { font-weight:600; }
 .tech-table td.bad  { color:#B55; }
 .tech-table td.good { color:var(--teal); }
 
-/* ── Traction bar ─────────────────────────────────────────────── */
-#traction {
+/* ── Progress bar ─────────────────────────────────────────────── */
+#progress {
   background: linear-gradient(135deg, rgba(0,184,160,0.08) 0%, rgba(7,17,30,0) 60%);
   border-top: 1px solid rgba(0,184,160,0.15);
   border-bottom: 1px solid rgba(0,184,160,0.15);
@@ -421,7 +421,7 @@ h2.section-title strong { font-weight:600; }
   color:var(--teal);
 }
 .board-founder-body h3 {
-  font-family:var(--font-display); font-size:28px; font-weight:600;
+  font-family:var(--font-body); font-size:26px; font-weight:600;
   margin-bottom:4px;
 }
 
@@ -457,7 +457,7 @@ h2.section-title strong { font-weight:600; }
   color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;
 }
 .timeline-title {
-  font-family:var(--font-display); font-size:22px; font-weight:600;
+  font-family:var(--font-body); font-size:22px; font-weight:600;
   margin-bottom:8px;
 }
 .timeline-desc { font-size:14px; color:var(--slate); line-height:1.65; max-width:600px; }
@@ -487,7 +487,7 @@ h2.section-title strong { font-weight:600; }
   display:flex; align-items:center; justify-content:center; font-size:18px;
 }
 .careers-value-title { font-weight:600; font-size:14px; margin-bottom:4px; }
-.careers-value-desc  { font-size:13px; color:var(--slate); line-height:1.6; }
+.careers-value-desc  { font-size:14px; color:var(--slate); line-height:1.6; }
 .careers-right { padding-top:32px; }
 .careers-roles { display:flex; flex-direction:column; gap:3px; margin-bottom:40px; }
 .careers-role {
@@ -510,7 +510,7 @@ h2.section-title strong { font-weight:600; }
   border-radius:4px; background:rgba(0,184,160,0.04);
 }
 .careers-eoi h3 {
-  font-family:var(--font-display); font-size:24px; font-weight:600;
+  font-family:var(--font-body); font-size:24px; font-weight:600;
   margin-bottom:8px;
 }
 .careers-eoi p { font-size:14px; color:var(--slate); margin-bottom:24px; line-height:1.6; }
@@ -540,7 +540,7 @@ footer {
   font-family:var(--font-display); font-size:26px; font-weight:600;
   color:var(--white); margin-bottom:16px; display:block;
 }
-.footer-brand-desc { font-size:13px; color:var(--slate); line-height:1.7; max-width:320px; }
+.footer-brand-desc { font-size:14px; color:var(--slate); line-height:1.7; max-width:320px; }
 .footer-col h4 {
   font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em;
   text-transform:uppercase; color:var(--slate); margin-bottom:20px;
@@ -566,10 +566,10 @@ footer {
 }
 .footer-social:hover { border-color:var(--teal); color:var(--teal); }
 .footer-disclaimer {
-  margin-top:24px; max-width:1200px; padding:20px 24px;
-  border:1px solid rgba(255,255,255,0.06); border-radius:3px;
+  margin-top:24px; max-width:1200px; padding:20px 24px 20px 20px;
+  border:none; border-left:3px solid rgba(212,168,75,0.5);
   background:rgba(255,255,255,0.01);
-  font-size:11px; color:var(--slate); line-height:1.7;
+  font-size:12px; color:var(--slate); line-height:1.7;
 }
 
 /* ── Scroll animations ────────────────────────────────────────── */
@@ -613,7 +613,16 @@ footer {
 .modal-form input:focus,
 .modal-form select:focus { border-color:rgba(0,184,160,0.4); }
 .modal-form input::placeholder { color:var(--slate); }
-.modal-form select { color:var(--slate); }
+.modal-form select {
+  width:100%; color:var(--white);
+  appearance:none; -webkit-appearance:none;
+  padding:12px 40px 12px 16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B9DB5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-position:right 16px center;
+  background-repeat:no-repeat;
+  cursor:pointer;
+}
+.modal-form select:focus { outline:none; }
 .modal-form select option { background:var(--navy2); color:var(--white); }
 
 /* ── Ticker ───────────────────────────────────────────────────── */
@@ -695,7 +704,7 @@ footer {
   .nav-links { display:none; }
   .nav-hamburger { display:flex; }
   section { padding:80px 20px; }
-  #hero { padding:0 20px 60px; }
+  #hero { padding:100px 20px 60px; }
 }
 </style>
 </head>
@@ -947,7 +956,7 @@ footer {
 </section>
 
 <!-- ── TRACTION ─────────────────────────────────────────────────── -->
-<div id="traction" class="reveal">
+<div id="progress" class="reveal">
   <div class="traction-inner">
     <div class="traction-item">
       <div class="traction-num">$15T</div>
@@ -1041,7 +1050,7 @@ footer {
         <span style="color:var(--line);">·</span>
         <span style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--light); letter-spacing:-0.01em;">Allcargo</span>
       </div>
-      <div style="margin-left:auto; font-size:13px; color:var(--slate); font-style:italic;">Board-level network spanning three continents</div>
+      <div style="margin-left:auto; font-size:14px; color:var(--slate); font-style:italic;">Board-level network spanning three continents</div>
     </div>
   </div>
 </section>
@@ -1138,7 +1147,7 @@ footer {
 
         <div style="margin-top:32px; padding:16px 20px; background:rgba(0,184,160,0.05); border:1px solid rgba(0,184,160,0.15); border-radius:3px;">
           <div style="font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:0.1em; margin-bottom:8px;">TECH STACK</div>
-          <div style="font-size:13px; color:var(--slate); line-height:1.7;">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · Anthropic Claude API</div>
+          <div style="font-size:14px; color:var(--slate); line-height:1.7;">React · Node.js · Python · PostgreSQL · AWS · REST APIs · WebSockets · AI/ML APIs</div>
         </div>
       </div>
 
@@ -1180,13 +1189,14 @@ footer {
         <div class="careers-eoi">
           <h3>Don't see your role?</h3>
           <p>We are building from a blank sheet. If you are exceptional at what you do and believe in this mission, send us a note. We read every message.</p>
-          <div class="careers-form">
-            <input type="text" class="careers-input" placeholder="Your name">
-            <input type="email" class="careers-input" placeholder="Email address">
-            <input type="text" class="careers-input" placeholder="What you do (in one sentence)">
-            <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleEOI(event)">
+          <div class="careers-form" id="eoi-form">
+            <input id="eoi-name" type="text" class="careers-input" placeholder="Your name">
+            <input id="eoi-email" type="email" class="careers-input" placeholder="Email address">
+            <input id="eoi-role" type="text" class="careers-input" placeholder="What you do (in one sentence)">
+            <button id="eoi-submit-btn" class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleEOI(event)">
               Send Expression of Interest →
             </button>
+            <div id="eoi-error" style="display:none; color:#ff6b6b; font-size:14px; margin-top:8px;"></div>
           </div>
         </div>
       </div>
@@ -1231,7 +1241,7 @@ footer {
 
   <div class="footer-bottom">
     <div>
-      <p style="font-size:13px; color:var(--slate); margin-bottom:6px;">Rhofin Inc. · 221 W 9th St #180 · Wilmington, DE 19801</p>
+      <p style="font-size:14px; color:var(--slate); margin-bottom:6px;">Rhofin Inc. · 221 W 9th St #180 · Wilmington, DE 19801</p>
       <div style="display:flex; gap:20px; flex-wrap:wrap;">
         <a href="./privacy-policy.html" style="font-size:12px; color:var(--slate); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color=''">Privacy Policy</a>
         <a href="#" style="font-size:12px; color:var(--slate); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color=''">Terms of Service</a>
@@ -1268,10 +1278,11 @@ footer {
         <option>Press / media</option>
         <option>Other</option>
       </select>
-      <textarea class="careers-input" rows="3" placeholder="Brief note on what you'd like to discuss" style="resize:none; font-family:var(--font-body);"></textarea>
-      <button class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleModalSubmit()">
+      <textarea id="m-message" class="careers-input" rows="3" placeholder="Brief note on what you'd like to discuss" style="resize:none; font-family:var(--font-body);"></textarea>
+      <button id="modal-submit-btn" class="btn-primary" style="border:none; cursor:pointer; justify-content:center;" onclick="handleModalSubmit()">
         Submit Request →
       </button>
+      <div id="modal-error" style="display:none; color:#ff6b6b; font-size:14px; margin-top:8px;"></div>
     </div>
     <div id="modal-success" style="display:none; text-align:center; padding:20px 0;">
       <div style="font-size:40px; margin-bottom:16px;">✓</div>
@@ -1316,21 +1327,65 @@ document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
 
-function handleModalSubmit() {
-  const name  = document.getElementById('m-name').value.trim();
-  const email = document.getElementById('m-email').value.trim();
+async function handleModalSubmit() {
+  const name    = document.getElementById('m-name').value.trim();
+  const org     = document.getElementById('m-org').value.trim();
+  const email   = document.getElementById('m-email').value.trim();
+  const type    = document.getElementById('m-type').value;
+  const message = document.getElementById('m-message').value.trim();
   if (!name || !email) { alert('Please enter your name and email.'); return; }
-  document.getElementById('modal-form').style.display = 'none';
-  document.getElementById('modal-success').style.display = 'block';
-  setTimeout(closeModal, 2500);
+  const btn = document.getElementById('modal-submit-btn');
+  const err = document.getElementById('modal-error');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  err.style.display = 'none';
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, organisation: org, email, type, message })
+    });
+    if (!res.ok) throw new Error('Server error');
+    document.getElementById('modal-form').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+  } catch (e) {
+    err.textContent = 'Something went wrong — please try again or email us directly.';
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Submit Request →';
+  }
 }
 
-function handleEOI(e) {
+async function handleEOI(e) {
   e.preventDefault();
-  const btn = e.target;
-  btn.textContent = '✓ Received — we\'ll be in touch';
-  btn.style.background = 'var(--teal-dim)';
+  const name  = document.getElementById('eoi-name').value.trim();
+  const email = document.getElementById('eoi-email').value.trim();
+  const role  = document.getElementById('eoi-role').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  const btn = document.getElementById('eoi-submit-btn');
+  const err = document.getElementById('eoi-error');
   btn.disabled = true;
+  btn.textContent = 'Sending…';
+  err.style.display = 'none';
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_EOI_FORM_ID', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, role })
+    });
+    if (!res.ok) throw new Error('Server error');
+    document.getElementById('eoi-form').innerHTML =
+      '<div style="text-align:center; padding:20px 0;">' +
+        '<div style="font-size:40px; margin-bottom:16px;">✓</div>' +
+        '<div style="font-family:var(--font-display); font-size:24px; font-weight:600; margin-bottom:8px;">Thank you.</div>' +
+        '<div style="color:var(--slate); font-size:14px;">We\'ll be in touch within 48 hours.</div>' +
+      '</div>';
+  } catch (e) {
+    err.textContent = 'Something went wrong — please try again or email us directly.';
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Send Expression of Interest →';
+  }
 }
 
 // Smooth anchor scroll with offset for fixed nav

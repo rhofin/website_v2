@@ -202,8 +202,8 @@ h1.hero-h1 strong { font-weight:600; }
   opacity:0; animation: fadeUp 0.8s 0.65s forwards;
 }
 .hero-note {
-  font-size:13px; color:rgba(255,255,255,0.5);
-  font-style:italic; margin-top:8px;
+  font-size:15px; color:var(--white); font-weight:500;
+  line-height:1.6; max-width:640px; margin-top:8px; margin-bottom:32px;
 }
 .btn-primary {
   display:inline-flex; align-items:center; gap:10px;
@@ -1149,7 +1149,7 @@ footer {
   </a>
   <ul class="nav-links">
     <li><a href="#how-it-works">For Shippers</a></li>
-    <li><a href="platform.html">The Platform</a></li>
+    <li><a href="platform.html">Platform</a></li>
     <li><a href="partners.html">Partners</a></li>
     <li><a href="about.html">About Us</a></li>
     <li><a href="#" id="nav-cta-btn" class="nav-cta" onclick="openShipperModal(); return false;">Apply for Access</a></li>
@@ -1174,7 +1174,7 @@ footer {
   <div class="hero-bg-grid"></div>
 
   <div class="hero-content">
-    <div class="hero-tag">Invoice Factoring · Embedded in Your Logistics Network</div>
+    <p style="font-family:var(--font-display); font-size:clamp(32px, 4vw, 52px); font-weight:600; color:var(--white); line-height:1.15; margin-bottom:28px; opacity:0; animation:fadeUp 0.7s 0.2s forwards;">Invoice Financing<br>Built Into Your Logistics Network</p>
     <h1 class="hero-h1">
       Get paid on your shipments.<br>
       <em>Without the wait.</em>
@@ -1186,7 +1186,7 @@ footer {
       <button id="hero-briefing-btn" class="btn-primary" onclick="openShipperModal()">Apply for Early Access →</button>
       <a href="#how-it-works" class="btn-secondary">See how it works ↓</a>
     </div>
-    <p class="hero-note">Now onboarding founding customers — apply now and go to the front of the queue for our H2 2026 full launch.</p>
+    <p class="hero-note"><span style="font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:0.12em; text-transform:uppercase;">Now Onboarding</span> — Apply now and go to the front of the queue for our H2 2026 full launch.</p>
   </div>
 
   <div class="hero-scroll">
@@ -1318,7 +1318,7 @@ footer {
     <div class="reveal">
       <span class="section-label"><span class="section-line"></span>Our Partners</span>
       <h2 class="section-title">Embedded in the networks<br><strong>shippers already use.</strong></h2>
-      <p class="partners-intro">Rhofin partners with leading 3PLs, freight forwarders, and NVOCCs to embed invoice factoring directly into their platforms. If your logistics provider is a Rhofin partner, you're already eligible — no separate application required.</p>
+      <p class="partners-intro">Rhofin is building partnerships with freight forwarders, carriers, and NVOCCs to connect their networks to our financing infrastructure. If your logistics provider becomes a Rhofin partner, access to financing through our licensed lender network will be available directly within their platform — no separate onboarding to Rhofin required.</p>
     </div>
 
     <!-- Logo grid -->
@@ -1484,7 +1484,7 @@ footer {
       <h4>Platform</h4>
       <ul>
         <li><a href="index.html">For Shippers</a></li>
-        <li><a href="platform.html">The Platform</a></li>
+        <li><a href="platform.html">Platform</a></li>
         <li><a href="partners.html">Our Partners</a></li>
         <li><a href="#" onclick="openModal(); return false;">Apply for Access</a></li>
       </ul>
